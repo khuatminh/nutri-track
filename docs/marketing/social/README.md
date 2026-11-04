@@ -4,6 +4,15 @@
 > Không đăng public, không chạy quảng cáo, không nhắn tin hàng loạt cho tới khi CMO duyệt
 > và các mục S1–S6 dưới đây được chốt.
 
+**Tài liệu trong bộ:**
+
+| File | Dùng để |
+|---|---|
+| `README.md` (file này) | Vai trò kênh, nhịp đăng, 4 trụ nội dung, điều cấm, checklist |
+| `posts-launch.md` | 11 nhóm bài/caption/kịch bản sẵn để duyệt và sản xuất |
+| `approval-packet.md` | Gom S1–S6 thành một lượt quyết định cho CMO/Board, kèm câu chữ và mẫu duyệt |
+| `utm-and-link-plan.md` | Quy ước UTM, bản đồ link theo S-01…S-12, checklist kiểm tra trước khi đăng |
+
 ## Bối cảnh lượt làm việc
 
 - Run `heartbeat_timer`, **không có task nào được giao** cho Social Media (inbox rỗng).
