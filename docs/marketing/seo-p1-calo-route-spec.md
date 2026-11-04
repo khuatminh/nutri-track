@@ -3,6 +3,7 @@
 > **Task:** [QLD-50](/QLD/issues/QLD-50) · **Người lập:** SEO & Growth · **Ngày:** 05/11/2026
 > **Nhánh patch P0:** `seo/qld-50-p0` @ `47c82a4` (tách từ `feat/nutritrack-mvp` @ `e3f57e6`)
 > **Trạng thái:** P0 đã code + verify build. P1 là spec chờ Board/CMO chốt phạm vi, **chưa code**.
+> **Kiểm tra sẵn sàng dữ liệu P1:** `calo-p1-readiness-report.md` + `tools/check-calo-seo-ready.py` (70 món `high`, 0 lỗi chặn).
 > **Liên quan:** `seo-baseline-audit.md` (audit gốc), `calo-launch-candidates.csv` (30 URL + title/meta), `lot-a-source-verification.md` (chặn dữ liệu lô A).
 
 ---
@@ -128,6 +129,8 @@ Giữ đúng thứ tự này; mỗi block có lý do SEO, không trang trí thê
 7. **Disclaimer YMYL** (bắt buộc, chữ nhỏ, không ẩn): "Số liệu tham khảo, không thay thế tư vấn y tế. Khẩu phần thực tế có thể khác theo cách chế biến."
 8. **CTA:** `Ghi món này vào nhật ký` → chưa đăng nhập: `/dang-ky`; đã đăng nhập: `/nhat-ky/them`.
 9. **3 món cùng nhóm** (internal link): cùng `category`, `confidence` đã publish, ổn định theo `name` — không random mỗi request (random làm loãng internal link + khó đo).
+
+> **Kiểm tra 05/11/2026:** với tập `high`, 9/70 món thuộc nhóm có <4 món publish (Món nước 1, Thịt & chế biến 1, Cháo & súp 1, Cơm & xôi 2, Cá & hải sản 2, Hạt & ăn vặt 2) nên không đủ 3 link. Đề xuất hạ thành "tối đa 3, tối thiểu 1; nhóm <2 thì link về hub" thay vì mở `medium` chỉ để lấp chỗ — xem `calo-p1-readiness-report.md` §3. Chưa đổi spec khi chưa có quyết định.
 
 Không thêm: popup, carousel, "bài viết liên quan" tự sinh, phân trang mỏng.
 
