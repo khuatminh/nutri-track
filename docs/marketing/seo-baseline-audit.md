@@ -74,7 +74,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/onboarding", "/hom-nay", "/nhat-ky", "/can-nang", "/ho-so", "/bao-cao"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/onboarding", "/hom-nay", "/nhat-ky", "/can-nang", "/ho-so", "/bao-cao", "/cong-thuc"] }],
     sitemap: `${process.env.APP_URL}/sitemap.xml`,
   };
 }
