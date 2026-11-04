@@ -120,6 +120,7 @@ export default function robots(): MetadataRoute.Robots {
 - **Lô B — pilot kỹ thuật (12 trang, làm được ngay):** chỉ dùng món `confidence = high` (Cơm trắng, Trứng gà luộc, Ức gà, Cá hồi, Đậu hũ, Khoai lang, Khoai tây chiên, Sữa tươi, Sữa chua, Nước mía, Cam, Xoài). Mục tiêu là kiểm tra index + template, không phải thắng traffic.
 - **Lô A — 18 món đầu phễu (phở bò tái/chín, phở gà, bún bò Huế, bún chả, bánh mì thịt, cơm tấm ×2, bánh xèo, gỏi cuốn, chả giò, xôi xéo, bún chả cá, mì Quảng, bánh mì ×3, phở xào):** đang `medium`, **chặn cho tới khi có xác thực nguồn**. Quy trình: 2 nguồn độc lập (bảng TPTP Viện Dinh dưỡng + USDA FDC/bảng thành phần nhà sản xuất cho món đóng gói) → ghi URL nguồn vào từng bản ghi → lệch >10% thì lấy trung vị và hạ `confidence` → BA/Product duyệt. Không tự sửa số liệu trong seed.
 - Danh sách 30 URL, title/meta nháp và cờ dữ liệu: `docs/marketing/calo-launch-candidates.csv`.
+- Bộ xác thực lô A (quy trình + worksheet 18 dòng + script kiểm tra): `docs/marketing/lot-a-source-verification.md`.
 - **License nguồn** vẫn là điều kiện chặn cuối (Marketing Kit mục 7).
 
 
@@ -248,7 +249,10 @@ Chỉ chạy khi P1 đã lên. Mỗi thử nghiệm có giả thuyết, chỉ s�
 1. Board/CMO tạo task "SEO kỹ thuật P0" (0.5–1 ngày) — giao Tech Lead thực thi theo §3.
 2. Board chốt phạm vi route public `/calo/[slug]` (§3 P1) — nếu đồng ý, tôi viết spec nội dung từng trường cho Tech Lead.
 3. Product/BA xác nhận license dữ liệu (§7.2) — chặn mọi việc public.
-4. Product/BA xác thực nguồn 18 món lô A theo quy trình §3 P1 (tôi cung cấp checklist + nơi ghi citation).
+4. Product/BA xác thực nguồn 18 món lô A theo quy trình §3 P1 — **bộ công cụ đã sẵn sàng**:
+   `lot-a-source-verification.md` (quy trình, ngưỡng, luật quyết định),
+   `lot-a-source-worksheet.csv` (18 dòng chờ điền), `tools/verify-lot-a-sources.py`
+   (tính trung vị/% lệch, chặn `high` khi thiếu citation). Ước lượng 3,5–4 h công BA/Product.
 5. Khi có quyền công cụ SEO: tôi cập nhật `keyword-map.csv` bằng volume thật và chốt KPI.
 
 ---
