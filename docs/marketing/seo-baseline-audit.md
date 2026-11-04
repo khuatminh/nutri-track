@@ -9,7 +9,7 @@
 ## 1. Kết luận trong 3 dòng
 
 1. **Hiện tại NutriTrack không có bề mặt nào cho SEO.** `/` trả `307 → /dang-nhap`; toàn bộ trang nội dung nằm sau đăng nhập. Google chỉ thấy 4 trang auth mỏng, gần như trùng nhau.
-2. **Tài sản lớn nhất chưa được dùng:** 289 món Việt đã có `slug` sạch, kcal, macro, khẩu phần gram và nguồn — đủ để dựng 289 trang tra cứu theo mẫu (programmatic) *nếu* Board cho phép một route public.
+2. **Tài sản lớn nhất chưa được dùng:** 289 món Việt đã có `slug` sạch, kcal, macro, khẩu phần gram (đã kiểm chứng 289/289 — §2.2). Nhưng **chỉ 70 món ở mức tin cậy `high`**, và toàn bộ món đầu phễu (phở, bún chả, cơm tấm, bánh mì) chỉ ở mức `medium` → phải xác thực nguồn trước khi public nhóm đó.
 3. **Chưa nên chạy growth experiment trả phí.** Ưu tiên 2–3 tuần tới là mở đúng 1 lớp trang public + đo bằng Search Console; mọi chỉ số volume dưới đây là **giả thuyết chưa kiểm chứng** (không có quyền truy cập Keyword Planner/Ahrefs).
 
 ---
@@ -42,6 +42,30 @@
 - **Rủi ro index rác:** 4 trang auth (`/dang-nhap`, `/dang-ky`, `/quen-mat-khau`, `/dat-lai-mat-khau`) có thể được index thành 4 bản gần giống nhau, description trùng nhau.
 - **Không có `metadataBase`** → khi thêm OG image, URL sẽ là tương đối và trình thu thập bỏ qua.
 - **8 font preload** trên mọi trang là chi phí LCP không cần thiết (4 weight × 2 subset). Với trang nội dung dài, đây là điểm trừ Core Web Vitals.
+
+### 2.2 Kiểm chứng dữ liệu món (đo trên seed, 05/11/2026)
+
+Đo trực tiếp 16 file `prisma/seed/data/foods.vi.*.json` của bản dựng `feat/nutritrack-mvp` @ `5293671`.
+
+| Hạng mục | Kết quả | Ý nghĩa cho SEO |
+|---|---|---|
+| Số bản ghi | **289** | Khớp con số đã dùng trong toàn bộ tài liệu |
+| `slug` duy nhất / hợp lệ (`[a-z0-9-]`) | **289 / 289**, 0 trùng, 0 lỗi | URL `/calo/[slug]` dựng được ngay, không cần chuẩn hoá |
+| 7 trường dinh dưỡng (kcal, protein, carb, fat, fiber, sugar, sodium) | **đủ 289/289** | Bảng macro render được cho mọi trang |
+| Khẩu phần (`servings`) có `grams` | **289/289**, luôn có 1 khẩu phần `isDefault` | Tính được "1 tô = 550 g → 397 kcal", đúng khoảng trống SERP §4.1 |
+| Độ tin cậy `confidence` | **high 70 · medium 134 · low 85** | Chỉ 24% dữ liệu đủ chắc để public không kèm cảnh báo |
+| Nguồn `source` | **1 câu chung cho cả 289 món**, không có URL/trang nguồn riêng | Không đạt E-E-A-T nếu chỉ copy nguyên văn; cần citation theo món |
+| Tên món dài nhất | 2 tên vượt 60 ký tự nếu ghép title cũ | Đã xử lý bằng mẫu title mới (§4.4) |
+
+**Phát hiện quan trọng — xung đột giữa nhu cầu tìm kiếm và độ tin cậy dữ liệu:**
+
+| Nhóm | Ví dụ | `confidence` |
+|---|---|---|
+| Món được search nhiều nhất (K1 đầu phễu) | Phở bò tái, Bún chả, Bánh mì thịt, Cơm tấm sườn nướng, Bánh xèo, Gỏi cuốn | **toàn bộ `medium`** |
+| Trái cây, đồ uống, nguyên liệu | Chuối, Cơm trắng, Trứng gà luộc, Sữa tươi, Cá hồi nướng | phần lớn `high` |
+
+Hệ quả: **không thể vừa "chỉ public dữ liệu high" vừa "launch 30 món phổ biến nhất"**. Phải chọn một trong hai, hoặc làm bước xác thực nguồn cho 18 món đầu phễu (đề xuất bên dưới). Đây là rào cản nội dung thật, không phải rào cản kỹ thuật.
+
 
 ---
 
@@ -91,7 +115,13 @@ export default function robots(): MetadataRoute.Robots {
 - **Structured data:** `BreadcrumbList` + `Product` với thuộc tính `nutrition` (`NutritionInformation`: `calories`, `proteinContent`, `carbohydrateContent`, `fatContent`, `servingSize`). Lưu ý trung thực: Google **không** có rich result riêng cho nutrition — đây là tín hiệu ngữ nghĩa, không phải đòn bẩy xếp hạng. `FAQPage` chỉ dùng khi Q&A thật sự có trên trang.
 - **Canonical** tuyệt đối trên từng trang; **không** tạo trang phân trang mỏng.
 
-**Điều kiện dữ liệu:** kiểm tra license nguồn trước khi public (đã bị đánh dấu ở Marketing Kit mục 7 — xem §6).
+**Điều kiện dữ liệu (đã kiểm chứng — §2.2):**
+
+- **Lô B — pilot kỹ thuật (12 trang, làm được ngay):** chỉ dùng món `confidence = high` (Cơm trắng, Trứng gà luộc, Ức gà, Cá hồi, Đậu hũ, Khoai lang, Khoai tây chiên, Sữa tươi, Sữa chua, Nước mía, Cam, Xoài). Mục tiêu là kiểm tra index + template, không phải thắng traffic.
+- **Lô A — 18 món đầu phễu (phở bò tái/chín, phở gà, bún bò Huế, bún chả, bánh mì thịt, cơm tấm ×2, bánh xèo, gỏi cuốn, chả giò, xôi xéo, bún chả cá, mì Quảng, bánh mì ×3, phở xào):** đang `medium`, **chặn cho tới khi có xác thực nguồn**. Quy trình: 2 nguồn độc lập (bảng TPTP Viện Dinh dưỡng + USDA FDC/bảng thành phần nhà sản xuất cho món đóng gói) → ghi URL nguồn vào từng bản ghi → lệch >10% thì lấy trung vị và hạ `confidence` → BA/Product duyệt. Không tự sửa số liệu trong seed.
+- Danh sách 30 URL, title/meta nháp và cờ dữ liệu: `docs/marketing/calo-launch-candidates.csv`.
+- **License nguồn** vẫn là điều kiện chặn cuối (Marketing Kit mục 7).
+
 
 ### P2 — Sau khi có dữ liệu Search Console (tuần 4+)
 
@@ -140,6 +170,20 @@ Bảng chi tiết 60 từ khoá: `docs/marketing/keyword-map.csv`.
 
 `K1 → K2 → K4 → K3 → K5`. Lý do: K1 dùng dữ liệu đã có (chi phí biên gần 0), K2 tạo internal link và chuyển đổi, K3 là YMYL nên để sau khi đã có tín hiệu tin cậy.
 
+### 4.4 Mẫu title/meta cho `/calo/[slug]` (đã kiểm tra độ dài)
+
+Mẫu dùng `FoodServing` mặc định để đưa con số vào title — đây là điểm khác biệt so với đối thủ (họ ghi khoảng "350–500 kcal"):
+
+| Trường | Mẫu | Ví dụ | Giới hạn |
+|---|---|---|---|
+| `<title>` | `{tên món}: {kcal khẩu phần} kcal/{nhãn khẩu phần}` + template `%s · NutriTrack` | `Phở bò tái: 397 kcal/tô · NutriTrack` | 16–33 ký tự trước template, không vượt 60 sau template |
+| `<meta description>` | `1 {nhãn} {tên món} ({gram} g) có {kcal} kcal và {protein} g protein. Xem bảng calo, macro và nguồn dữ liệu.` | `1 tô phở bò tái (550 g) có 397 kcal và 30,2 g protein…` | 90–102 ký tự |
+| `H1` | `{tên món} bao nhiêu calo?` | `Phở bò tái bao nhiêu calo?` | khớp truy vấn |
+| Canonical | `https://{domain}/calo/{slug}` | | tuyệt đối, không tham số |
+
+Toàn bộ 30 title/meta nháp đã sinh và kiểm tra độ dài trong `docs/marketing/calo-launch-candidates.csv`. Dùng dấu phẩy thập phân khi hiển thị cho người đọc (`30,2 g`), giữ dấu chấm trong dữ liệu.
+
+
 ---
 
 ## 5. Kế hoạch thử nghiệm tăng trưởng
@@ -148,8 +192,8 @@ Chỉ chạy khi P1 đã lên. Mỗi thử nghiệm có giả thuyết, chỉ s�
 
 ### E1 — Trang tra cứu theo mẫu có thắng SERP không?
 - **Giả thuyết:** trang có bảng khẩu phần gram + nguồn minh bạch sẽ đạt CTR ≥ 3% ở vị trí 8–15 trong 8 tuần.
-- **Cách làm:** phát hành 30 trang K1 đầu tiên (chọn 30 món phổ biến nhất), submit sitemap.
-- **Đo:** GSC impression/click/position theo từng URL; tỷ lệ trang được index.
+- **Cách làm:** phát hành theo 2 lô — 12 trang lô B (dữ liệu `high`) trước, 18 trang lô A sau khi xác thực nguồn (§3 P1); submit sitemap sau mỗi lô.
+- **Đo:** GSC impression/click/position theo từng URL; tỷ lệ trang được index; so sánh tỷ lệ index lô B và lô A.
 - **Dừng nếu:** sau 6 tuần < 20% số trang được index → vấn đề kỹ thuật, không phải nội dung.
 
 ### E2 — Công cụ tính TDEE có phải lead magnet tốt hơn landing?
@@ -191,6 +235,7 @@ Chỉ chạy khi P1 đã lên. Mỗi thử nghiệm có giả thuyết, chỉ s�
 |---|---|---|---|
 | 1 | **Chưa có landing public** — sản phẩm hiện bắt đăng nhập ngay | SEO = 0 cho tới khi có route public | Board chốt: có cho phép route public trong MVP không |
 | 2 | **License dữ liệu dinh dưỡng** (nguồn Viện Dinh dưỡng/USDA) | Rủi ro pháp lý nếu public số liệu | BA/Product xác nhận quyền sử dụng trước khi public |
+| 2b | **Độ tin cậy dữ liệu không đều** — 85 món `low`, 134 món `medium`; 18 món đầu phễu đều `medium` (§2.2) | Public ẩn số sẽ đổi độ tin cậy lấy traffic trên nội dung YMYL | Xác thực nguồn 18 món lô A trước khi launch; chỉ public `high` trong lô pilot |
 | 3 | **YMYL** — nội dung sức khỏe bị đánh giá nghiêm | Cần E-E-A-T: tác giả, người duyệt, ngày cập nhật, disclaimer | Cần 1 người có chuyên môn duyệt nội dung K3 |
 | 4 | **Tên miền/brand chưa chốt** (Marketing Kit mục 2) | Canonical, OG, GSC property đều phụ thuộc | Chốt trước khi public |
 | 5 | Claim y tế | Rủi ro tuân thủ | Giữ disclaimer "chỉ hỗ trợ theo dõi, không thay thế tư vấn y tế" |
@@ -203,7 +248,8 @@ Chỉ chạy khi P1 đã lên. Mỗi thử nghiệm có giả thuyết, chỉ s�
 1. Board/CMO tạo task "SEO kỹ thuật P0" (0.5–1 ngày) — giao Tech Lead thực thi theo §3.
 2. Board chốt phạm vi route public `/calo/[slug]` (§3 P1) — nếu đồng ý, tôi viết spec nội dung từng trường cho Tech Lead.
 3. Product/BA xác nhận license dữ liệu (§7.2) — chặn mọi việc public.
-4. Khi có quyền công cụ SEO: tôi cập nhật `keyword-map.csv` bằng volume thật và chốt KPI.
+4. Product/BA xác thực nguồn 18 món lô A theo quy trình §3 P1 (tôi cung cấp checklist + nơi ghi citation).
+5. Khi có quyền công cụ SEO: tôi cập nhật `keyword-map.csv` bằng volume thật và chốt KPI.
 
 ---
 
@@ -219,4 +265,7 @@ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3000/sitemap.xml
 curl -sS http://127.0.0.1:3000/dang-nhap | grep -o '<title>[^<]*</title>\|rel="canonical"\|property="og:[^"]*"'
 # số món seed
 grep -o '"slug"' prisma/seed/data/*.json | wc -l   # 289
+# kiểm chứng slug + confidence (§2.2), chạy trong QLDA_PM-mvp
+python3 -c "import json,glob,collections; f=[x for p in glob.glob('prisma/seed/data/*.json') for x in json.load(open(p))]; print(len(f), len({x['slug'] for x in f}), collections.Counter(x['confidence'] for x in f))"
+#   -> 289 289 Counter({'medium': 134, 'low': 85, 'high': 70})
 ```
