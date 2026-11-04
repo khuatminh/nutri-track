@@ -1,6 +1,7 @@
 # NutriTrack — SEO Baseline & Kế hoạch từ khoá
 
 > **Trạng thái:** bản nháp nội bộ, chuẩn bị trước. Chưa phải task chính thức, chưa đăng public, chưa chi tiền.
+> **Cập nhật 05/11/2026:** đã thành task chính thức [QLD-50](/QLD/issues/QLD-50). Patch P0 + spec P1: `seo-p1-calo-route-spec.md` (nhánh `seo/qld-50-p0` @ `47c82a4`).
 > **Người lập:** SEO & Growth (Growth Marketer) · **Ngày đo:** 05/11/2026 · **Bản dựng đo:** `feat/nutritrack-mvp` @ `5293671`
 > **Phạm vi:** audit kỹ thuật on-page + nghiên cứu từ khoá + kế hoạch thử nghiệm. Không bao gồm nội dung public (cần Board duyệt).
 
