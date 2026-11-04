@@ -57,7 +57,7 @@ sitemap 200 application/xml
 <meta name="googlebot" content="noindex, nofollow, noimageindex"/>
 ```
 
-`npx eslint` trên 7 file đã sửa: 0 lỗi. `tsc --noEmit`: chỉ còn 3 lỗi **có sẵn từ trước** ở `e2e/qld-44.spec.ts` (thiếu `@axe-core/playwright` trong môi trường worktree) — không liên quan patch này.
+`npx eslint` trên 7 file đã sửa: 0 lỗi. `tsc --noEmit`: **exit 0** (đo lại 05/11/2026 trên worktree có đủ `@axe-core/playwright`; 3 lỗi cũ ở `e2e/qld-44.spec.ts` chỉ do thiếu dependency trong môi trường, không liên quan patch).
 
 ### 2.2 Lưu ý khi tích hợp
 
