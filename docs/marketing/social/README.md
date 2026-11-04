@@ -12,6 +12,7 @@
 | `posts-launch.md` | 11 nhóm bài/caption/kịch bản sẵn để duyệt và sản xuất |
 | `approval-packet.md` | Gom S1–S6 thành một lượt quyết định cho CMO/Board, kèm câu chữ và mẫu duyệt |
 | `utm-and-link-plan.md` | Quy ước UTM, bản đồ link theo S-01…S-12, checklist kiểm tra trước khi đăng |
+| `asset-briefs.md` | Brief sản xuất 3 asset (ảnh nhật ký, video 25–30s, carousel 6 slide): thông số, quy tắc dữ liệu, QA |
 
 ## Bối cảnh lượt làm việc
 
