@@ -5,6 +5,9 @@
 >
 > Mỗi mục gồm: cần chốt gì · đề xuất · câu chữ dùng ngay nếu duyệt · điều kiện phải kiểm tra.
 > Không mục nào ở đây tự coi là đã duyệt.
+>
+> Bằng chứng cho từng câu trong bài đăng nằm ở `claims-register.md` (24 claim + 2 kiểm tra phủ định,
+> trạng thái 🟢/🟡/🔴). Duyệt S1–S6 ở đây, rồi đối chiếu sổ claim trước khi đăng.
 
 ## Bảng quyết định một trang
 

@@ -41,3 +41,88 @@ Nhánh local: **`social/nutritrack-launch-prep`**. Chưa push, chưa mở PR —
 4. Sản xuất asset: 1 ảnh nhật ký dùng dữ liệu mẫu, 1 video dọc 25–30s, 1 carousel 6 slide.
 5. Tạo `docs/marketing/social/faq-log.md` khi có câu hỏi thật; không điền trước.
 6. Push nhánh + mở PR khi có GitHub identity; không merge `main`.
+
+---
+
+# Lượt chạy c381648e (heartbeat_timer, unassigned) — mới nhất
+
+Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
+Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
+Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa mở PR (không có GitHub identity).
+
+## Đã thêm lượt này
+
+- `docs/marketing/social/asset-briefs.md` — brief sản xuất 3 asset đã nằm trong kế hoạch:
+  - **A. Ảnh nhật ký (S-01):** 1080×1350 + 1080×1080, bố cục, vùng an toàn, alt text, logo chờ S1.
+  - **B. Video dọc 25–30s (S-02):** 1080×1920/30fps, dòng thời gian 5 cảnh, phụ đề, vùng UI che,
+    lời thoại 70–80 từ, quy tắc quay màn hình bằng tài khoản demo, nhạc có giấy phép.
+  - **C. Carousel 6 slide (S-03):** 1080×1350, nội dung nguyên văn từng slide, cỡ chữ tối thiểu,
+    tương phản, alt text từng slide.
+  - Quy tắc dữ liệu: không tên/email/cân nặng người thật; **khi C4 chưa duyệt thì không để lộ calo
+    từng món** (3 cách che, ưu tiên ẩn cột số); số tổng chỉ từ tài khoản demo và không dùng trong caption.
+  - Quy ước tên file `NT_launch_<mã>_<loại>_<kích thước>_v1`, cấu trúc `assets/social/`, `NOTES.md`
+    mỗi asset, checklist QA 10 mục, bảng việc còn chặn (S1/S2/S5/C4/tài khoản demo/BASE_URL).
+- `docs/marketing/social/README.md`: thêm `asset-briefs.md` vào bảng danh mục.
+
+## Không thay đổi
+
+- Không sửa câu chữ trong `posts-launch.md`; brief chỉ trích nguyên văn.
+- Không tạo `faq-log.md` (chưa có câu hỏi thật), không tạo file asset nặng trong repo.
+- Không tự chốt S1–S6; mọi mục vẫn "chờ duyệt".
+
+## Việc cần làm ở lượt có task (giữ nguyên thứ tự cũ)
+
+1. CMO duyệt S1–S6 bằng `approval-packet.md`; chốt tài khoản/người đăng/người duyệt/người trực 24h.
+2. Tạo task chính thức cho Social (kênh mở thật, deadline, người trực bình luận).
+3. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
+4. Giao `asset-briefs.md` cho designer/editor; cần tài khoản demo trước khi chụp/quay.
+5. Tạo `faq-log.md` khi có câu hỏi thật; không điền trước.
+6. Push nhánh + mở PR khi có GitHub identity; không merge `main`.
+
+---
+
+# Lượt chạy 78159982 (heartbeat_timer, unassigned) — mới nhất
+
+Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, wake reason `heartbeat_timer`, không có task trong inbox.
+Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
+Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa mở PR (không có GitHub identity).
+
+## Đã thêm lượt này
+
+- `docs/marketing/social/claims-register.md` — sổ truy vết **24 claim + 2 kiểm tra phủ định** trong
+  `posts-launch.md`: câu nguyên văn (rút gọn), vị trí, loại, nguồn đối chiếu, trạng thái
+  🟢/🟡/🔴, việc phải gỡ. Kết quả: **13 🟢 · 4 🟡 · 9 🔴**.
+  - 9 mục 🔴 chặn S-01, S-02, S-07, Zalo S-10 và câu giới hạn tuổi.
+  - Có 5 lệnh grep kiểm tra trước khi đăng (calo/món, số món, cam kết tuyệt đối, cam kết giảm cân,
+    bằng chứng xã hội bịa) kèm kết quả đúng hiện tại.
+- `README.md`: thêm `claims-register.md` vào danh mục; checklist trước khi đăng thêm bước đối chiếu sổ
+  claim (mọi câu phải 🟢 hoặc 🟡 đã sửa; không còn 🔴).
+- `approval-packet.md`: thêm 1 dòng trỏ sang sổ claim để CMO duyệt S1–S6 kèm bằng chứng.
+
+## Phát hiện cần quyết định (không tự chốt)
+
+1. **F1 — Độ tuổi mâu thuẫn:** `docs/prd/nutritrack.md` ghi 16–80; `docs/product/PRD.md` §8.1 ghi
+   13–100 ("MVP đề xuất ≥ 18"), còn Q1 trong cùng file ghi "đăng ký từ 13 tuổi". Câu Zalo
+   "từ 16 tuổi" vì vậy bị chặn (CR-19). Cần Product/CPO chốt một con số.
+2. **F2 — "Ba thao tác"/"3 bước":** PRD chỉ đặt mục tiêu ≤ 4 thao tác, ≤ 30 giây (median) và M2 đo
+   sau launch; chưa có biên bản đo. Chặn CR-04/CR-05, đề nghị đổi thành "vài thao tác".
+3. **F3 — Câu so sánh đối thủ:** "app nước ngoài không có phở" dựa trên luận điểm định vị trong PRD,
+   không có khảo sát/ngày. Chặn CR-02/CR-03; bỏ ám chỉ đối thủ hoặc có bằng chứng tại thời điểm đăng.
+4. **F4 — Số món không khớp:** PRD v1.0 ghi ≥ 300 món Việt + ≥ 700 món chung; PRD v0.1 ghi ≥ 1500 món
+   (≥ 500 món Việt); seed đo được 289 món Việt. Social tiếp tục **không nêu con số**.
+5. **F5 — Disclaimer dài chưa có chuỗi duy nhất:** README trỏ landing §7 + §10, nhưng §7 là đoạn văn.
+   Đã đề xuất 2 chuỗi ngắn/dài để Legal duyệt nguyên văn; câu giới hạn tuổi để trống chờ F1.
+
+## Không thay đổi
+
+- Không sửa câu chữ nào trong `posts-launch.md`; sổ claim chỉ đối chiếu và đề xuất.
+- Không tạo `faq-log.md` (chưa có câu hỏi thật), không tạo asset, không đăng ở đâu.
+
+## Việc cần làm ở lượt có task (cập nhật)
+
+1. Product/CPO chốt F1 (tuổi tối thiểu) và F4 (số món publish); ghi vào cả hai bản PRD.
+2. CMO duyệt S1–S6 bằng `approval-packet.md`, đối chiếu `claims-register.md`; chốt ai sửa CR-02/03/04/05.
+3. Legal/CMO duyệt nguyên văn disclaimer ngắn + dài (F5).
+4. Xác nhận người đăng S-05 đã thực sự dùng sản phẩm (CR-21) trước khi dùng câu "mình đang dùng".
+5. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
+6. Push nhánh + mở PR khi có GitHub identity; không merge `main`.

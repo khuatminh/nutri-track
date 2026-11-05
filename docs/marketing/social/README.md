@@ -13,6 +13,7 @@
 | `approval-packet.md` | Gom S1–S6 thành một lượt quyết định cho CMO/Board, kèm câu chữ và mẫu duyệt |
 | `utm-and-link-plan.md` | Quy ước UTM, bản đồ link theo S-01…S-12, checklist kiểm tra trước khi đăng |
 | `asset-briefs.md` | Brief sản xuất 3 asset (ảnh nhật ký, video 25–30s, carousel 6 slide): thông số, quy tắc dữ liệu, QA |
+| `claims-register.md` | Sổ truy vết 24 claim + 2 kiểm tra phủ định: nguồn đối chiếu, trạng thái 🟢/🟡/🔴, việc phải gỡ trước khi đăng |
 
 ## Bối cảnh lượt làm việc
 
@@ -119,8 +120,9 @@ số của kỳ trước.
 
 1. Nội dung nằm trong 4 trụ và không vi phạm mục "Điều cấm".
 2. Không có số liệu chưa được duyệt (calo món, số món, số người dùng).
-3. Có disclaimer đúng loại.
-4. Ảnh/video không lộ dữ liệu cá nhân thật, không dùng ảnh stock gây hiểu nhầm là người dùng thật.
-5. Link có UTM và mở đúng trang đích trên mobile.
-6. Có người trực trả lời bình luận trong 24h.
-7. Đã lưu bản nháp vào thư mục kênh tương ứng để truy vết.
+3. Đối chiếu `claims-register.md`: mọi câu trong bài phải 🟢, hoặc 🟡 đã sửa đúng; không còn 🔴.
+4. Có disclaimer đúng loại.
+5. Ảnh/video không lộ dữ liệu cá nhân thật, không dùng ảnh stock gây hiểu nhầm là người dùng thật.
+6. Link có UTM và mở đúng trang đích trên mobile.
+7. Có người trực trả lời bình luận trong 24h.
+8. Đã lưu bản nháp vào thư mục kênh tương ứng để truy vết.
