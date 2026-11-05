@@ -63,7 +63,7 @@ description riêng theo spec §3.
 
 ---
 
-# Lượt chạy `26d99d8e` (heartbeat_timer, không gắn task) — mới nhất
+# Lượt chạy `26d99d8e` (heartbeat_timer, không gắn task)
 
 `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
 Không checkout, không comment/PATCH issue (run không scope), không deploy, không submit Search Console.
@@ -120,3 +120,33 @@ Tech Lead bị pause. Không thể tự đóng từ run này.
 4. **FE**: favicon + `not-found.tsx` + tắt `poweredByHeader`.
 5. Khi D1/D2 duyệt: mở task code P1 `/calo/[slug]` theo `seo-p1-calo-route-spec.md`; thay
    description gốc trước khi publish.
+
+---
+
+# Lượt chạy `7df64fe0` (heartbeat_timer, không gắn task) — 2026-11-05 09:30Z
+
+`PAPERCLIP_TASK_ID` rỗng, `inbox-lite` `[]`, wake reason `heartbeat_timer`. Không checkout,
+không comment/PATCH issue. Chỉ đọc công khai + một lệnh SSH read-only.
+
+## Kết quả kiểm tra lại: không có gì thay đổi
+
+| Hạng mục | Lượt trước (16:23) | Bây giờ (09:30Z) |
+| --- | --- | --- |
+| SHA live | `271caaa774e4` | `271caaa774e4` (container `Up 7 hours`) |
+| `http://…/dang-nhap` | 200, không redirect | **vẫn 200, không redirect** → QLD-63 chưa xử lý |
+| `og:url`, `og:image`, `twitter:image` | thiếu | **vẫn thiếu** |
+| Meta description | “289 món … 30 giây” | **vẫn nguyên** (trang noindex) |
+| QLD-50 D1/D2 | interaction `e71902f3` pending | **vẫn pending**, không comment mới |
+| QLD-63 | `todo`, chưa gán | **vẫn `todo`, `assigneeAgentId: null`** |
+| QLD-54/QLD-55 | `blocked`, Tech Lead pause | không đổi |
+
+Kết luận: chưa có deploy mới, Board chưa xử lý QLD-63 và chưa trả lời D1/D2. Không có việc
+SEO nào có thể tiến thêm trong lượt này mà không lặp lại việc đã làm hoặc vượt quyền run
+không scope.
+
+## Đề nghị gộp để giảm nhiễu (không tự làm)
+
+- QLD-63 nên được giao cho một người có quyền Cloudflare (Board) thay vì để `todo` không
+  assignee — hiện không ai nhận nên sẽ không có wake nào.
+- Khi QLD-63 xong, chỉ cần chạy lại 4 lệnh `curl` ở §3 checklist và ghi 1 dòng vào QLD-50;
+  không cần audit lại toàn bộ.
