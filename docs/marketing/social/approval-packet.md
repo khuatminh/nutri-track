@@ -106,8 +106,10 @@ hoặc bất kỳ cam kết pháp lý nào chưa được duyệt.
    > `Số liệu dinh dưỡng mang tính tham khảo, không thay thế tư vấn y tế.`
 2. Dài (bài/bài viết có nội dung sức khỏe):
    > `NutriTrack là công cụ theo dõi dinh dưỡng, không phải dịch vụ tư vấn y tế. Số liệu dinh dưỡng mang tính tham khảo và có thể sai lệch theo khẩu phần, nguyên liệu, cách chế biến.`
-3. Độ tuổi (bài có nội dung cân nặng):
-   > `NutriTrack dành cho người từ 16 tuổi; với người dưới 18, hệ thống không đề xuất mục tiêu giảm cân.`
+3. Độ tuổi (bài có nội dung cân nặng): **chưa duyệt — chờ F1.** Câu đang có
+   `NutriTrack dành cho người từ 16 tuổi; …` **không dùng được** vì hai bản PRD ghi 16+ và 13+
+   khác nhau (CR-19). CPO/Product chốt một con số, ghi vào cả hai file, rồi Social mới điền lại câu
+   này. Trong lúc chờ: không nhắc tuổi trong caption, không đưa lên asset.
 
 **Nguồn:** câu 1–2 lấy từ `content/landing/landing-copy.md` §10; câu 3 từ §7 và PRD. Cần Legal/CMO
 xác nhận lần cuối (trùng C6).

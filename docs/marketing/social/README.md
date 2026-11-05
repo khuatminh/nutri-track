@@ -31,7 +31,7 @@
 |---|---|---|---|---|
 | Facebook Page | Kênh chủ lực, nơi phần lớn người dùng Việt tìm thấy | Ảnh chụp màn hình + caption ngắn, video dọc | 3 bài/tuần | Trả lời bình luận trong 24h |
 | Facebook Group (nhóm ăn uống, nấu ăn) | Tiếp cận bằng giá trị, không spam link | Bài chia sẻ mẹo + 1 link cuối bài | 1 bài/tuần/nhóm, tối đa 3 nhóm | Phải xin phép admin nhóm trước |
-| TikTok / Reels / Shorts | Nhận diện vấn đề "món Việt không có trong app nước ngoài" | Video dọc 20–35s, có phụ đề | 2 video/tuần | Không dùng nhạc/trend chưa kiểm tra bản quyền |
+| TikTok / Reels / Shorts | Nhận diện vấn đề "tìm phở trong app bạn đang dùng thật khó" | Video dọc 20–35s, có phụ đề | 2 video/tuần | Không dùng nhạc/trend chưa kiểm tra bản quyền; không nêu tên đối thủ (F3) |
 | Instagram | Bản sắc hình ảnh, carousel giải thích | Carousel 5–7 slide | 2 bài/tuần | Dùng chung asset với Facebook khi phù hợp |
 | Threads / X | Quan sát, trò chuyện, không đăng dày | Text ngắn | 2–3 bài/tuần | Không đăng bán hàng trực diện |
 | Zalo OA | Giữ chân người đã quan tâm, thông báo mở beta | Tin nhắn ngắn | Chỉ khi có mốc thật (mở beta, bảo trì) | Cần có sự đồng ý của người nhận |
@@ -57,13 +57,13 @@ bài giữ niềm tin.
 | # | Ngày | Kênh | Trụ | Nội dung | CTA |
 |---|---|---|---|---|---|
 | S-01 | T2 tuần 1 | FB Page | 1 | Bài mở: "Ăn gì, biết ngay" + 3 vấn đề khi đếm calo món Việt | Dùng thử (chờ S2) |
-| S-02 | T3 tuần 1 | TikTok/Reels | 1 | "Vì sao phở không có trong app nước ngoài" | Link ở bio |
+| S-02 | T3 tuần 1 | TikTok/Reels | 1 | "Vì sao tìm phở trong app bạn đang dùng lại khó?" (bản gốc so sánh đối thủ đang chờ F3) | Link ở bio |
 | S-03 | T4 tuần 1 | IG Carousel | 3 | "Calo là ước tính — và điều đó ổn" | Lưu bài |
 | S-04 | T5 tuần 1 | Threads/X | 2 | Câu hỏi: "Bạn ghi bữa bằng cách nào?" | Trả lời |
 | S-05 | T6 tuần 1 | FB Group | 1 | Mẹo chọn khẩu phần quen thuộc (không link ở đầu bài) | Link cuối bài |
 | S-06 | T7 tuần 1 | Story | — | Poll: "Sáng nay bạn ăn gì?" | Nhãn dán link |
-| S-07 | T2 tuần 2 | FB Page | 2 | 3 bước ghi một bữa | Dùng thử (chờ S2) |
-| S-08 | T3 tuần 2 | TikTok/Reels | 2 | Screen-record 3 bước (không lộ dữ liệu cá nhân) | Link ở bio |
+| S-07 | T2 tuần 2 | FB Page | 2 | Vài bước ghi một bữa (bản gốc "3 bước" đang chờ F2) | Dùng thử (chờ S2) |
+| S-08 | T3 tuần 2 | TikTok/Reels | 2 | Screen-record vài bước (không lộ dữ liệu cá nhân) | Link ở bio |
 | S-09 | T4 tuần 2 | IG Carousel | 4 | "Vì sao chúng tôi không đề xuất giảm cân cho người dưới 18" | Chia sẻ |
 | S-10 | T5 tuần 2 | Zalo OA | — | Thông báo mở beta (chỉ khi có mốc thật) | Mở NutriTrack |
 | S-11 | T6 tuần 2 | FB Page | 3 | "Đừng cố hoàn hảo từng bữa" — điều chỉnh theo tuần | Dùng thử (chờ S2) |
@@ -85,7 +85,10 @@ bài giữ niềm tin.
 
 - Ngắn (caption): `Số liệu dinh dưỡng mang tính tham khảo, không thay thế tư vấn y tế.`
 - Dài (bài có nội dung sức khỏe): dùng nguyên câu trong `landing-copy.md` §7 và §10.
-- Độ tuổi: `NutriTrack dành cho người từ 16 tuổi; với người dưới 18, hệ thống không đề xuất mục tiêu giảm cân.`
+- Độ tuổi: **chưa dùng** — câu "từ 16 tuổi" đang mâu thuẫn giữa hai bản PRD (F1, CR-19).
+  Không đưa câu này vào caption/asset cho tới khi CPO chốt tuổi tối thiểu; xem `claims-register.md` §3.
+  Phần "dưới 18 không đề xuất giảm cân" là quy tắc sản phẩm, vẫn giữ trong phần trả lời bình luận,
+  nhưng phải viết lại cùng lúc với con số tuổi được chốt.
 
 ## Việc CMO/Board phải chốt trước khi đăng
 

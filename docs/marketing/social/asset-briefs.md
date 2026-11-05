@@ -8,6 +8,23 @@
 > Chỉ bắt đầu sản xuất khi có xác nhận cho các mục liên quan ở `approval-packet.md`.
 > Asset làm xong vẫn là **nháp chờ duyệt**, không phải bản được đăng.
 
+## Biến thể an toàn (dùng khi F2/F3/S2/S5 chưa chốt)
+
+`claims-register.md` đánh 🔴 cho câu so sánh đối thủ (CR-02/CR-03), "ba thao tác"/"3 bước"
+(CR-04/CR-05), câu giá (CR-18) và câu độ tuổi (CR-19). Brief này **không** được dùng nguyên văn
+các câu đó khi chưa có quyết định. Dùng đúng các câu thay thế dưới đây, và giữ nguyên phần còn lại:
+
+| Vị trí | Câu gốc trong `posts-launch.md` (đang 🔴) | Câu dùng thay (chưa cần duyệt thêm) |
+|---|---|---|
+| Video 0–3 s | "Tại sao app đếm calo nước ngoài không có phở?" | "Vì sao tìm phở trong app bạn đang dùng lại khó?" |
+| Video 16–23 s | "Ba thao tác. Xong bữa trưa." | "Vài thao tác. Xong bữa trưa." |
+| Lời thoại | "Ba thao tác là xong bữa trưa." | "Vài thao tác là xong bữa trưa." |
+| CTA cuối | "Dùng thử miễn phí trong giai đoạn MVP" | "Tìm hiểu NutriTrack" |
+| Disclaimer độ tuổi | "…từ 16 tuổi…" | **Không đưa lên asset** cho tới khi F1 chốt |
+
+Không thay các câu này bằng một biến thể tự viết khác. Nếu CMO chốt F2/F3 theo hướng khác, sửa
+bảng này trước rồi mới sửa asset — không sửa trực tiếp trong file thiết kế.
+
 ## 0. Điều kiện chung trước khi mở file thiết kế
 
 | Điều kiện | Vì sao | Nếu chưa có |
@@ -71,8 +88,8 @@ ghép cạnh app, ảnh cân điện tử.
 
 ## 3. Asset B — Video dọc 25–30 giây (S-02, TikTok/Reels/Shorts)
 
-**Mục đích:** nêu vấn đề "app nước ngoài không có phở" và chỉ ra cách NutriTrack xử lý, trong một
-lần xem không cần bật tiếng.
+**Mục đích:** nêu vấn đề "tìm phở trong app bạn đang dùng thật khó" và chỉ ra cách NutriTrack xử lý,
+trong một lần xem không cần bật tiếng.
 
 ### 3.1 Thông số kỹ thuật
 | Hạng mục | Yêu cầu |
@@ -88,10 +105,10 @@ lần xem không cần bật tiếng.
 ### 3.2 Dòng thời gian (giữ đúng thứ tự, không thêm cảnh)
 | Thời gian | Hình ảnh | Chữ trên màn hình / lời thoại |
 |---|---|---|
-| 0–3 s | Cận tô phở bốc khói | "Tại sao app đếm calo nước ngoài không có phở?" |
+| 0–3 s | Cận tô phở bốc khói | "Vì sao tìm phở trong app bạn đang dùng lại khó?" *(thay cho câu so sánh đối thủ — xem bảng biến thể an toàn)* |
 | 3–9 s | Mở app khác, gõ "pho", không ra kết quả (che logo app đó) | "Bạn phải tự tạo món. Tự đoán khẩu phần. Rồi bỏ." |
 | 9–16 s | Chuyển sang NutriTrack, gõ "phở", chọn "1 tô" | "Món Việt. Khẩu phần kiểu Việt: bát, tô, suất." |
-| 16–23 s | Bấm lưu bữa, vòng calo cập nhật | "Ba thao tác. Xong bữa trưa." |
+| 16–23 s | Bấm lưu bữa, vòng calo cập nhật | "Vài thao tác. Xong bữa trưa." |
 | 23–28 s | Màn hình kết thúc có tên sản phẩm | "NutriTrack — ăn gì, biết ngay. Link ở bio." |
 
 **Ghi chú khi quay màn hình:**
@@ -102,11 +119,12 @@ lần xem không cần bật tiếng.
   `posts-launch.md` §4; **không** dựng giả lập sản phẩm trông như thật.
 
 ### 3.3 Lời thoại (đọc ~70–80 từ, khớp 25–30 s)
-> Bạn thử đếm calo một tô phở bằng app nước ngoài chưa? Gõ "pho" — không có. Bạn phải tự tạo món,
+> Bạn thử đếm calo một tô phở bằng app bạn đang dùng chưa? Gõ "pho" — không có. Bạn phải tự tạo món,
 > tự đoán khẩu phần, rồi vài hôm là bỏ. NutriTrack làm khác: có món Việt, chọn khẩu phần kiểu
-> một bát, một tô, một suất. Ba thao tác là xong bữa trưa. Ăn gì, biết ngay.
+> một bát, một tô, một suất. Vài thao tác là xong bữa trưa. Ăn gì, biết ngay.
 
-Không thêm câu "chính xác", "chuẩn", "nhanh nhất", "30 giây" vào lời thoại.
+Không thêm câu "chính xác", "chuẩn", "nhanh nhất", "30 giây" vào lời thoại. Không đọc con số
+thao tác ("ba"/"3") cho tới khi có biên bản usability test (F2).
 
 **Caption:** lấy nguyên văn ở `posts-launch.md` §4, kèm disclaimer ngắn.
 

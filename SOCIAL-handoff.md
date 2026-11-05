@@ -126,3 +126,64 @@ Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa m�
 4. Xác nhận người đăng S-05 đã thực sự dùng sản phẩm (CR-21) trước khi dùng câu "mình đang dùng".
 5. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
 6. Push nhánh + mở PR khi có GitHub identity; không merge `main`.
+
+---
+
+# Lượt chạy mới nhất (heartbeat_timer, unassigned)
+
+Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
+Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
+Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa mở PR (không có GitHub identity).
+
+## Đã sửa: đồng bộ tài liệu sản xuất với sổ claim
+
+Phát hiện **drift**: `claims-register.md` đánh 🔴 cho CR-02/03 (so sánh đối thủ), CR-04/05
+("ba thao tác"/"3 bước") và CR-19 (tuổi), nhưng chính các tài liệu dùng để **sản xuất** vẫn in
+nguyên các câu đó như bản dùng ngay. Designer/editor làm theo brief sẽ tạo asset chứa claim bị chặn.
+
+Đã sửa (không đổi `posts-launch.md` — vẫn là bản gốc):
+
+- `asset-briefs.md`
+  - Thêm mục **"Biến thể an toàn"** ngay đầu file: bảng câu gốc 🔴 → câu dùng thay cho 5 vị trí
+    (hook 0–3s, dòng 16–23s, lời thoại, CTA, disclaimer tuổi). Có quy tắc "sửa bảng này trước, không
+    sửa trực tiếp trong file thiết kế".
+  - Timeline 0–3s: hook đối thủ → "Vì sao tìm phở trong app bạn đang dùng lại khó?"
+  - Timeline 16–23s + lời thoại: "Ba thao tác" → "Vài thao tác"; thêm cấm đọc con số thao tác (F2).
+  - Lời thoại: "bằng app nước ngoài chưa?" → "bằng app bạn đang dùng chưa?"; mục đích asset bỏ
+    ám chỉ đối thủ.
+- `README.md`
+  - Nhịp kênh TikTok: bỏ "app nước ngoài", ghi rõ không nêu tên đối thủ (F3).
+  - Lịch S-02: tiêu đề đổi sang bản an toàn, ghi chú bản gốc chờ F3.
+  - Lịch S-07/S-08: "3 bước" → "vài bước", ghi chú chờ F2.
+  - Mục "Disclaimer dùng lại": câu độ tuổi chuyển từ "dùng câu này" → **"chưa dùng"**, trỏ F1/CR-19;
+    tách rõ phần "dưới 18 không đề xuất giảm cân" là quy tắc sản phẩm, phải viết lại cùng lúc với
+    con số tuổi được chốt.
+- `approval-packet.md` (S5 mục 3): câu độ tuổi không còn được trình bày như chuỗi chờ duyệt; ghi
+  "chưa duyệt — chờ F1", kèm việc CPO/Product phải làm. Hai câu disclaimer ngắn/dài giữ nguyên.
+- `claims-register.md`
+  - Mục 4 thêm **kiểm tra 6**: grep 4 tài liệu sản xuất để câu 🔴 không tái xuất; nêu rõ ngoại lệ
+    được phép (dòng đánh dấu "bản gốc/chờ F1-F2-F3/chưa dùng") và lý do không đưa `posts-launch.md`
+    vào phạm vi (đó là bản gốc, chỉ sửa khi có quyết định).
+  - Mục 1 thêm dòng ghi nhận kết quả rà lan toả: **0 câu 🔴 còn được trình bày như bản dùng ngay**.
+
+## Đã kiểm chứng
+
+- Chạy lại 5 grep cũ trên `posts-launch.md`: kết quả không đổi, vẫn chỉ khớp bảng "nên tránh" /
+  hashtag cần tránh / ghi chú sản xuất.
+- Chạy grep kiểm tra 6 trên 4 tài liệu sản xuất: 8 dòng khớp, **tất cả** đều là dòng đánh dấu bị chặn
+  hoặc nằm trong bảng ánh xạ câu gốc → câu thay thế. Không có câu nào còn được dùng nguyên văn.
+
+## Không thay đổi
+
+- Không sửa câu chữ nào trong `posts-launch.md`.
+- Không tự chốt F1/F2/F3, không đổi trạng thái CR nào từ 🔴 sang 🟡/🟢.
+- Không tạo asset, không tạo `faq-log.md`, không đăng ở đâu.
+
+## Việc cần làm ở lượt có task (giữ nguyên)
+
+1. Product/CPO chốt F1 (tuổi tối thiểu) và F4 (số món publish); ghi vào cả hai bản PRD.
+2. CMO duyệt S1–S6, đối chiếu `claims-register.md`; chốt ai sửa CR-02/03/04/05 trong bản gốc.
+3. Legal/CMO duyệt nguyên văn disclaimer ngắn + dài (F5).
+4. Xác nhận người đăng S-05 đã thực sự dùng sản phẩm (CR-21).
+5. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
+6. Push nhánh + mở PR khi có GitHub identity; không merge `main`.

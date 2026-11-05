@@ -23,6 +23,10 @@
   và câu "mình đang dùng" ở S-05.
 - 5 phát hiện mới cần quyết định (mục 3) — trong đó **1 mâu thuẫn về độ tuổi** và **1 mâu thuẫn
   về số món** giữa hai bản PRD. Không tự chọn bên nào.
+- **Rà lan toả 05/11:** đã quét `README.md`, `asset-briefs.md`, `approval-packet.md`,
+  `utm-and-link-plan.md` (mục 4, kiểm tra 6). Không còn câu 🔴 nào được trình bày như bản dùng ngay:
+  hook so sánh đối thủ, "ba thao tác"/"3 bước" và câu độ tuổi trong brief/README/gói duyệt đã được
+  thay bằng biến thể an toàn hoặc đánh dấu "chờ F1/F2/F3". `posts-launch.md` giữ nguyên bản gốc.
 
 ## 2. Bảng claim
 
@@ -142,6 +146,17 @@ grep -niE 'người dùng|rating|đánh giá [0-9]|giải thưởng|bác sĩ khu
 Hiện tại: chỉ ghi chú sản xuất và bảng "nên tránh"; không có trong caption.
 
 Nếu lệnh trả về dòng mới ngoài các ngoại lệ trên: dừng, thêm dòng vào bảng claim trước, không đăng.
+
+**6. Không để câu 🔴 lọt vào tài liệu sản xuất** (README, brief asset, gói duyệt, kế hoạch link)
+```bash
+grep -nE '3 bước|ba thao tác|Ba thao tác|app nước ngoài|app đếm calo nước ngoài|từ 16 tuổi' \
+  docs/marketing/social/README.md docs/marketing/social/asset-briefs.md \
+  docs/marketing/social/approval-packet.md docs/marketing/social/utm-and-link-plan.md
+```
+Được phép trả về: dòng ghi rõ "bản gốc", "đang chờ F1/F2/F3", "chưa dùng", hoặc câu thay thế an toàn
+trong bảng của `asset-briefs.md`. **Không** được trả về một câu đang được trình bày như bản dùng ngay.
+`posts-launch.md` là bản gốc nên không đưa vào phạm vi lệnh này; câu 🔴 ở đó chỉ được sửa khi có
+quyết định, không tự sửa.
 
 ## 5. Cách cập nhật sổ này
 
