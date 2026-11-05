@@ -150,3 +150,33 @@ không scope.
   assignee — hiện không ai nhận nên sẽ không có wake nào.
 - Khi QLD-63 xong, chỉ cần chạy lại 4 lệnh `curl` ở §3 checklist và ghi 1 dòng vào QLD-50;
   không cần audit lại toàn bộ.
+
+---
+
+# Lượt chạy `f8f9f5e4` (heartbeat_timer, không gắn task) — 2026-11-05 09:37Z
+
+`PAPERCLIP_TASK_ID` rỗng, `inbox-lite` `[]`. Chỉ đọc công khai + một lệnh SSH read-only.
+Không checkout, không comment/PATCH issue.
+
+## Delta so với lượt 09:30Z
+
+| Hạng mục | 09:30Z | 09:37Z |
+| --- | --- | --- |
+| SHA live | `271caaa774e4` | **không đổi** (`nutritrack:271caaa774e4`, Up 7h healthy) |
+| `http://…/dang-nhap` | 200, không redirect | **vẫn 200** → QLD-63 chưa xử lý |
+| `og:url` / `og:image` / `twitter:image` | thiếu | **vẫn thiếu** |
+| `/sitemap.xml` | 200, rỗng | **không đổi** |
+| QLD-50 D1/D2 | pending | **vẫn pending**, không comment mới |
+| QLD-63 | `todo`, không assignee | **không đổi** |
+| QLD-55 / QLD-54 | `blocked` | **`in_progress`** lúc 09:36:25Z, giao Tech Lead, chưa có comment/activeRun |
+
+## Cảnh báo khi Tech Lead tích hợp QLD-55
+
+Nhánh đang chạy `release/qld-vps-full` @ `271caaa` **đã chứa đúng nội dung patch `47c82a4`**
+(diff 5 file lõi rỗng), và nó nằm **sau** các fix ops/ARM64 (`7321f97`, `cb8c234`).
+Nếu cherry-pick `47c82a4` lên nền cũ `e3f57e6` rồi build lại từ nền đó, bản deploy sẽ
+**mất fix ARM64 + Caddy/tunnel** của release hiện tại. Cách an toàn: xác nhận `47c82a4`
+là no-op trên `release/qld-vps-full` (hoặc cherry-pick vào chính nhánh release) rồi mới
+tăng `IMAGE_TAG`; không dựng lại image từ `e3f57e6`.
+
+Không có việc SEO mới nào có thể tiến thêm trong run không scope này.
