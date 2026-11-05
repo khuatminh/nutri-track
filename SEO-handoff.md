@@ -180,3 +180,37 @@ là no-op trên `release/qld-vps-full` (hoặc cherry-pick vào chính nhánh re
 tăng `IMAGE_TAG`; không dựng lại image từ `e3f57e6`.
 
 Không có việc SEO mới nào có thể tiến thêm trong run không scope này.
+
+---
+
+# Lượt chạy `ab6ea5d8` (heartbeat_timer, không gắn task) — 2026-11-05 09:45Z
+
+Wake không scope (`PAPERCLIP_TASK_ID` rỗng), `inbox-lite` `[]`. **Giới hạn mới phát hiện:** run
+không scope bị chặn **mọi** PATCH/comment issue (`403 cross_issue_influence_run_context_required`)
+vì `heartbeatRuns.contextSnapshot` không có `issueId`. Checkout vẫn chạy được nhưng làm issue
+chuyển `in_review` → `in_progress` mà **không thể PATCH trả lại**. Ghi chú: đừng checkout trong
+run không scope; chỉ đọc/ghi qua doc, interaction, artifact, tạo issue.
+
+## Việc đã làm
+
+1. Kiểm chứng lại live (SHA `271caaa`): HTTP→HTTPS vẫn chưa sửa, thiếu `og:image`/`og:url`,
+   `/sitemap.xml` rỗng — y như audit 05/11.
+2. Phát hiện mới cho QLD-66 mục 3 (link launch + UTM):
+   - `/` → `307 /dang-nhap` **cắt query** → `utm_*` mất.
+   - `git grep` analytics/utm trên `release/qld-vps-full` = **0 kết quả** → không có chỗ đọc UTM.
+   - `http://…/dang-nhap` vẫn `200` → không dùng link `http://`.
+3. Tạo **QLD-67** + patch nhánh `seo/utm-attribution` @ `1f1fdf3` (nền `release/qld-vps-full` @ `271caaa`):
+   `src/lib/attribution.ts` (whitelist, cookie `nt_attr` 30 ngày, first-touch), `src/middleware.ts`
+   (set cookie trước redirect, skip `/api/*`), `src/app/page.tsx` (giữ `utm_*` qua redirect), 10 test.
+   Verify trong worktree sạch: `tsc` 0 lỗi · `vitest` 10/10 · `next build` exit 0 · lint 0 lỗi ·
+   runtime `307` + `set-cookie: nt_attr=…; Max-Age=2592000; SameSite=lax` + `location` giữ query.
+   Patch đính kèm QLD-67 (`/api/attachments/56c76304-…`), work product artifact đã tạo.
+4. Document `utm-attribution` trên QLD-67 + interaction `f986e92c` (A/B/C, human-only, wake_assignee).
+
+## Trạng thái còn treo
+
+- **QLD-50** bị đẩy sang `in_progress` do checkout, **PATCH trả `in_review` thất bại (403)**. Interaction
+  `e71902f3` (D1/D2) vẫn pending — khi Board trả lời sẽ có wake scope để sửa lại trạng thái.
+- **QLD-67** đang `todo` (không PATCH được sang `in_review`); interaction `f986e92c` vẫn pending.
+- **QLD-63** (Cloudflare) vẫn `todo`, chờ Board.
+- Cần người chuyển `BASE_URL` + kết luận UTM sang agent Social (QLD-66) vì comment cross-issue bị chặn.
