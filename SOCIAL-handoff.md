@@ -44,7 +44,7 @@ Nhánh local: **`social/nutritrack-launch-prep`**. Chưa push, chưa mở PR —
 
 ---
 
-# Lượt chạy c381648e (heartbeat_timer, unassigned) — mới nhất
+# Lượt chạy c381648e (heartbeat_timer, unassigned)
 
 Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
 Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
@@ -81,7 +81,7 @@ Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa m�
 
 ---
 
-# Lượt chạy 78159982 (heartbeat_timer, unassigned) — mới nhất
+# Lượt chạy 78159982 (heartbeat_timer, unassigned)
 
 Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, wake reason `heartbeat_timer`, không có task trong inbox.
 Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
@@ -129,7 +129,7 @@ Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa m�
 
 ---
 
-# Lượt chạy mới nhất (heartbeat_timer, unassigned)
+# Lượt chạy sau 78159982 (heartbeat_timer, unassigned) — đồng bộ tài liệu sản xuất
 
 Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
 Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
@@ -187,3 +187,57 @@ nguyên các câu đó như bản dùng ngay. Designer/editor làm theo brief s�
 4. Xác nhận người đăng S-05 đã thực sự dùng sản phẩm (CR-21).
 5. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
 6. Push nhánh + mở PR khi có GitHub identity; không merge `main`.
+
+---
+
+# Lượt chạy 7edabe2f (heartbeat_timer, unassigned) — mới nhất
+
+Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
+Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
+Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa mở PR (không có GitHub identity).
+
+## Phát hiện: chưa có quy trình trả lời bình luận
+
+Bộ tài liệu chỉ có **kho câu chữ** (`posts-launch.md` §8, 8 tình huống) và một dòng checklist
+"có người trực trong 24h". Thiếu phần vận hành: phân loại bình luận, ai được trả lời câu nào,
+làm gì khi câu trả lời chưa được duyệt, lưu bằng chứng khi ẩn/xoá, và bàn giao ca trực.
+S6 (người trực) vẫn chưa chốt, nên đây là tài liệu **chuẩn bị**, không phải lịch trực.
+
+## Đã thêm
+
+- `docs/marketing/social/comment-response-playbook.md` (112 dòng)
+  - **3 mức A/B/C:** A = câu đã có trong §8, trả lời ngay; B = chạm S2/S4/S5, số liệu, tuổi,
+    đối thủ, hoặc câu chưa có → soạn nháp chờ CMO; C = sức khỏe/tâm lý, dữ liệu cá nhân, pháp lý,
+    báo chí, khiếu nại → báo CMO cùng ngày. Thời hạn 24h/48h ghi rõ "đề xuất, chờ S6".
+  - **Bảng quyết định 16 tình huống**, mỗi dòng chỉ tới nguồn câu chữ (CR-08/14/15, §8) — không
+    viết câu sản phẩm mới.
+  - **3 câu giữ chỗ** không chứa claim, dùng khi mức B quá hạn.
+  - **Điều cấm khi trả lời**: không nêu calo/số món/số người dùng, không hứa ngày sửa, không tư vấn
+    sức khỏe, không xin cân nặng/ảnh cơ thể/email trong bình luận công khai, không trả lời bằng
+    tài khoản cá nhân.
+  - **Ghi nhận:** cấu trúc `faq-log.md` (vẫn chỉ tạo khi có câu hỏi thật), quy tắc diễn đạt lại
+    để không lưu dữ liệu sức khỏe; chụp màn hình trước khi ẩn/xoá, lưu ngoài repo nếu có PII.
+  - **6 mục chặn** (S6/S2/S4/S5/F1/C4) — playbook vẫn dùng được: mức A chạy, B/C giữ.
+- `README.md`: thêm dòng danh mục; bước 7 checklist trỏ sang playbook.
+
+## Đã kiểm chứng
+
+- `grep -nE '3 bước|ba thao tác|app nước ngoài|từ 16 tuổi'` trên playbook: **0 khớp** — không
+  tái xuất câu 🔴 nào (CR-02/03/04/05/19).
+- Playbook không nêu con số sản phẩm nào; mọi câu trả lời mẫu vẫn nằm trong `posts-launch.md` §8.
+- Đã sửa 3 tiêu đề cũ trong handoff (bỏ "mới nhất" trùng lặp) để lượt này là lượt mới nhất duy nhất.
+
+## Không thay đổi
+
+- Không sửa câu chữ `posts-launch.md`; không tạo `faq-log.md`; không tạo asset; không đăng ở đâu.
+- Không tự chốt S1–S6, F1–F5, không đổi trạng thái CR nào.
+
+## Việc cần làm ở lượt có task (giữ nguyên, thêm 1 mục)
+
+1. Product/CPO chốt F1 (tuổi tối thiểu) và F4 (số món publish); ghi vào cả hai bản PRD.
+2. CMO duyệt S1–S6, đối chiếu `claims-register.md`; chốt ai sửa CR-02/03/04/05 trong bản gốc.
+3. Legal/CMO duyệt nguyên văn disclaimer ngắn + dài (F5).
+4. Xác nhận người đăng S-05 đã thực sự dùng sản phẩm (CR-21).
+5. CMO chốt người trực/người duyệt mức B/người nhận mức C và giờ trực (S6) — playbook đang chờ.
+6. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
+7. Push nhánh + mở PR khi có GitHub identity; không merge `main`.

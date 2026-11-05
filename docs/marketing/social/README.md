@@ -14,6 +14,7 @@
 | `utm-and-link-plan.md` | Quy ước UTM, bản đồ link theo S-01…S-12, checklist kiểm tra trước khi đăng |
 | `asset-briefs.md` | Brief sản xuất 3 asset (ảnh nhật ký, video 25–30s, carousel 6 slide): thông số, quy tắc dữ liệu, QA |
 | `claims-register.md` | Sổ truy vết 24 claim + 2 kiểm tra phủ định: nguồn đối chiếu, trạng thái 🟢/🟡/🔴, việc phải gỡ trước khi đăng |
+| `comment-response-playbook.md` | Quy trình trả lời bình luận: mức A/B/C, ai trả lời, câu giữ chỗ, bằng chứng, bàn giao ca |
 
 ## Bối cảnh lượt làm việc
 
@@ -127,5 +128,5 @@ số của kỳ trước.
 4. Có disclaimer đúng loại.
 5. Ảnh/video không lộ dữ liệu cá nhân thật, không dùng ảnh stock gây hiểu nhầm là người dùng thật.
 6. Link có UTM và mở đúng trang đích trên mobile.
-7. Có người trực trả lời bình luận trong 24h.
+7. Có người trực trả lời bình luận trong 24h, làm theo `comment-response-playbook.md` (mức A/B/C).
 8. Đã lưu bản nháp vào thư mục kênh tương ứng để truy vết.
