@@ -7,28 +7,35 @@
 
 ---
 
-## 0. Tình trạng tại thời điểm viết (05/11/2026)
+## 0. Tình trạng tại thời điểm viết (05/11/2026 — cập nhật sau deploy)
 
-| Hạng mục | Bản đang chuẩn bị deploy | Patch P0 |
+> **Đã deploy xong.** Bản live <https://nutritrack.khuatminh.com> chạy SHA `271caaa774e4`
+> (`release/qld-vps-full`), có đủ patch P0, `APP_URL` đúng. Kết quả 12 điểm: **10 đạt ·
+> 1 đạt một phần · 1 thiếu** (`og:url`). Chi tiết + bằng chứng:
+> `live-seo-audit-2026-11-05.md`.
+
+| Hạng mục | Giá trị đang chạy | Ghi chú |
 |---|---|---|
-| Nhánh | `feat/nutritrack-mvp` @ `e3f57e6` (QLD-39 bàn giao) | — |
-| Nhánh ops | `ops/qld-51-vps-deploy` @ `fd1d6d3` (nền `e3f57e6` + 2 commit deploy) | — |
-| Patch SEO | `seo/qld-50-p0` @ `47c82a4` | **chưa có trên nhánh deploy** |
+| URL | `https://nutritrack.khuatminh.com` | Cloudflare Tunnel → Caddy → Next.js |
+| SHA deploy | `271caaa774e4` | ghi trong `releases/current`, khớp label image |
+| `APP_URL` | `https://nutritrack.khuatminh.com` | đúng, không phải `localhost` |
+| Patch SEO P0 | **có** (7/7 file) | `robots.txt` 200, `sitemap.xml` 200, auth/app noindex |
+| Sitemap | rỗng có chủ đích | chưa submit Search Console |
+| Việc còn chặn | **HTTP chưa redirect HTTPS** | `http://…/dang-nhap` trả 200; xem audit §3.1 |
 
-Đã kiểm tra ngày 05/11/2026: `git apply --check docs/marketing/qld-50-seo-p0.patch` **pass sạch** trên cả
-`QLDA_PM-mvp` (`feat/nutritrack-mvp`) và `QLDA_PM-ops-vps` (`ops/qld-51-vps-deploy`) — không xung đột file.
+Lịch sử: trước khi `release/qld-vps-full` được dựng, `feat/nutritrack-mvp` @ `e3f57e6` và
+`ops/qld-51-vps-deploy` @ `fd1d6d3` **không** có patch; `git apply --check` khi đó pass sạch 7/7 file.
+Nay không cần áp patch thủ công nữa — bản đang chạy đã có.
 
-**Hệ quả nếu deploy nguyên trạng:** bản lên VPS sẽ có `/robots.txt` **404**, `/sitemap.xml` **404**,
-và `/dang-nhap` (trang `/` redirect tới) **được phép index**, dùng chung meta description — đúng 4 lỗi
-mà audit P0 đã chỉ ra. Không phải lỗi chặn deploy, nhưng sửa sau khi Google đã crawl sẽ tốn thời gian
-chờ recrawl.
-
-**Việc cần làm trước khi deploy:** tích hợp `47c82a4` (xem §1). Người tích hợp: Tech Lead; người chốt
-SHA deploy: Board.
+**Việc cần làm trước khi coi là “SEO xong”:** bật Always Use HTTPS (§3.1 của audit), thêm
+`og:image`/`og:url`, và thay meta description gốc có “289 món”/“30 giây” trước khi mở trang public P1.
 
 ---
 
 ## 1. Trước khi deploy — điều kiện chặn (5 phút)
+
+> Bản đang chạy (`271caaa`) **đã có** patch, nên mục này chỉ dùng khi deploy lại một nhánh
+> khác hoặc rollback về commit cũ.
 
 ### 1.1 Xác nhận patch đã có trên nhánh sẽ deploy
 
