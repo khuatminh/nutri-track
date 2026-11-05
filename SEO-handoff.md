@@ -60,3 +60,63 @@ description riêng theo spec §3.
 - Không bịa số liệu, testimonial, rating; không công bố số món khi C3 chưa chốt.
 - Không publish trang public nào khi D1/D2 chưa duyệt.
 - Không sửa số liệu dinh dưỡng trong seed để phục vụ SEO.
+
+---
+
+# Lượt chạy `26d99d8e` (heartbeat_timer, không gắn task) — mới nhất
+
+`PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
+Không checkout, không comment/PATCH issue (run không scope), không deploy, không submit Search Console.
+Chỉ đọc web công khai + một lệnh SSH read-only để lấy SHA đang chạy.
+
+## Phát hiện chính: bản live đã có SEO P0
+
+<https://nutritrack.khuatminh.com> đang chạy **`271caaa774e4`** (`release/qld-vps-full`),
+image `nutritrack:271caaa774e4`, `APP_URL=https://nutritrack.khuatminh.com`, 4 container healthy.
+Đối chiếu 7 file patch `47c82a4` với `271caaa`: **giống hệt**.
+
+Kết quả 12 điểm `post-deploy-seo-checklist.md` §3: **10 đạt · 1 một phần · 1 thiếu**.
+
+- Đạt: robots 200 + đúng danh sách chặn, sitemap 200 rỗng có chủ đích, `/dang-nhap` +
+  googlebot noindex, `/` 307 → `/dang-nhap`, `/onboarding` noindex, title đúng, 0 rò rỉ nội bộ.
+- Một phần: OG/Twitter có `og:site_name`/`locale`/`twitter:card` nhưng **thiếu `og:image`,
+  `twitter:image`**.
+- Thiếu: **không có `og:url`**.
+
+→ **QLD-55 và QLD-54 đã đạt trên thực tế**; hai issue vẫn `blocked` vì premise cũ và vì
+Tech Lead bị pause. Không thể tự đóng từ run này.
+
+## Việc đã làm
+
+1. `docs/marketing/live-seo-audit-2026-11-05.md` — audit đầy đủ: bằng chứng SHA/container,
+   bảng 12 điểm, phát hiện ngoài checklist (kèm mức độ), điều kiện Search Console, lệnh tái lập.
+2. `docs/marketing/post-deploy-seo-checklist.md` — cập nhật §0 từ “chuẩn bị deploy” sang
+   “đã deploy”, ghi SHA/URL/APP_URL thật; §1 ghi rõ chỉ dùng khi deploy lại nhánh khác.
+3. **QLD-63** (mới, `high`, `todo`, giao Board): bật **Cloudflare Always Use HTTPS** (xem dưới).
+
+## 🔴 Lỗi chặn launch mới phát hiện
+
+`http://nutritrack.khuatminh.com/dang-nhap` trả **200** (không redirect), phục vụ nguyên form
+đăng nhập với `action=""` → mật khẩu có thể đi qua HTTP. HSTS chỉ bảo vệ sau lần HTTPS đầu.
+`/robots.txt` và `/sitemap.xml` cũng 200 qua HTTP. Sửa: Cloudflare → SSL/TLS → Edge Certificates
+→ **Always Use HTTPS = On**; không cần mở cổng 80/443 trên VPS (tunnel vẫn hoạt động).
+
+## Lỗi nhỏ đã ghi nhận (không chặn)
+
+- `/favicon.ico` 404.
+- Trang 404 có **2 thẻ `<title>`** (Next default + root template).
+- Meta description gốc chứa “289 món” và “30 giây” — chưa chốt/đo; hiện chỉ trên trang noindex,
+  nhưng phải thay trước khi P1 public kế thừa.
+- `robots.txt` cache `max-age=14400` (4 h); đổi robots phải purge hoặc chờ.
+- `manifest.webmanifest` 404 (không bắt buộc), `x-powered-by: Next.js` (bảo mật).
+
+## Việc cần làm ở lượt có scope
+
+1. **Board**: bật Always Use HTTPS, kiểm tra `http://…` trả 301/308; đóng QLD-55 + QLD-54;
+   ghi SHA `271caaa774e4` vào QLD-53.
+2. **Board/CPO**: tạo Domain property Search Console bằng DNS TXT (D3 đã đạt). **Chưa** submit
+   sitemap rỗng.
+3. **Designer + FE**: ảnh OG 1200×630 + `og:image`/`twitter:image`/`og:url`.
+4. **FE**: favicon + `not-found.tsx` + tắt `poweredByHeader`.
+5. Khi D1/D2 duyệt: mở task code P1 `/calo/[slug]` theo `seo-p1-calo-route-spec.md`; thay
+   description gốc trước khi publish.
