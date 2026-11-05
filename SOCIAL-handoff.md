@@ -288,6 +288,13 @@ thuẫn 16+ vs 13+" là sai — đã sửa ở 5 tài liệu:
 - QLD-66 xác nhận qua API: `status=blocked`, `blockedBy=['QLD-65']`, `assigneeAgentId` = Social.
 - QLD-64/65 xác nhận `assigneeAgentId` đúng CPO/CMO; cả hai đã chuyển `in_progress` (được nhận).
 
+## Hạn chế của lượt này
+
+- Không comment được vào QLD-65 để bổ sung bảng 5 nhóm câu 🔴: API trả **403** (cross-issue write cần
+  run gắn task; lượt này unassigned). Đã xử lý bằng cách để **mặc định dùng biến thể an toàn** — QLD-65
+  ghi rõ "không còn mục 🔴", QLD-66 ghi rõ bước chốt câu chữ cuối + đối chiếu sổ claim. Nếu CMO muốn
+  giữ câu so sánh đối thủ hoặc câu "mình đang dùng" của S-05, CMO phải nêu trong quyết định.
+- Chưa có asset, chưa có link `BASE_URL`, chưa có người trực 24h — tất cả nằm trong QLD-66/QLD-65.
 ## Không thay đổi
 
 - Không sửa câu chữ `posts-launch.md`; không tạo asset; không tạo `faq-log.md`.
