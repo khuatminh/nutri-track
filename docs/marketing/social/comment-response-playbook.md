@@ -106,7 +106,7 @@ CMO, và câu hỏi mới đã ghi vào `faq-log.md`. Không báo "đã xử lý
 | 2 | Câu giá (S2) | CMO + Product | Mọi câu hỏi giá đang ở mức B |
 | 3 | Câu dữ liệu/quyền riêng tư (S4) | Security/Legal | Mọi câu hỏi dữ liệu đang ở mức C |
 | 4 | Nguyên văn disclaimer ngắn/dài (S5) | Legal/CMO | Không dùng disclaimer tự viết |
-| 5 | Con số tuổi tối thiểu (F1) | Product/CPO | Không nêu tuổi; dùng bản không số |
+| 5 | Con số tuổi tối thiểu (F1/Q1) | Board/CPO | Không nêu tuổi; dùng bản không số |
 | 6 | Calo từng món (C4) | Product/Data | Mọi câu xin số calo bị từ chối |
 
 Khi 6 mục trên chưa chốt, playbook vẫn dùng được: mức A chạy bình thường, mức B/C giữ nguyên.

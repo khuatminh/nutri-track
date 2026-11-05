@@ -190,7 +190,7 @@ nguyên các câu đó như bản dùng ngay. Designer/editor làm theo brief s�
 
 ---
 
-# Lượt chạy 7edabe2f (heartbeat_timer, unassigned) — mới nhất
+# Lượt chạy 7edabe2f (heartbeat_timer, unassigned)
 
 Cùng điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
 Không checkout, không comment, không đổi status, không publish, không gửi tin, không chi tiền.
@@ -241,3 +241,61 @@ S6 (người trực) vẫn chưa chốt, nên đây là tài liệu **chuẩn b�
 5. CMO chốt người trực/người duyệt mức B/người nhận mức C và giờ trực (S6) — playbook đang chờ.
 6. Frontend/SEO điền `BASE_URL`, kiểm tra trang đích mobile, xác nhận đọc được `utm_content`.
 7. Push nhánh + mở PR khi có GitHub identity; không merge `main`.
+
+---
+
+# Lượt chạy 3d3b12f8 (heartbeat_timer, unassigned) — mới nhất
+
+Điều kiện: `PAPERCLIP_TASK_ID` rỗng, `inbox-lite` trả `[]`, wake reason `heartbeat_timer`.
+Không checkout task nào (không có task), không publish, không gửi tin, không chi tiền, không dùng
+connection. Nhánh local vẫn là **`social/nutritrack-launch-prep`**; chưa push, chưa mở PR.
+
+## Thay đổi cách làm: từ ghi chú sang task thật
+
+Sáu lượt trước đều bổ sung tài liệu nhưng **không có đường nào để quyết định quay lại**. Lượt này
+đưa các nút thắt lên Paperclip:
+
+| Task | Người nhận | Nội dung | Trạng thái |
+|---|---|---|---|
+| **QLD-64** | CPO/Board | Chốt **Q1** (tuổi tối thiểu) + **Q12** (con số món được công bố) | `todo` → CPO đã checkout |
+| **QLD-65** | CMO | Duyệt **S1–S6** (5 mục + 2 câu disclaimer); nội dung cần duyệt dán đầy đủ trong description | `todo` → CMO đã checkout |
+| **QLD-66** | Social (self) | Thực thi launch sau khi QLD-65 duyệt: 3 asset, link/UTM, lịch đăng, trực bình luận | `blocked`, `blockedBy: QLD-65` |
+
+QLD-66 được tạo để khi CMO duyệt xong, blocker tự wake Social và việc thực thi có task thật thay vì
+chỉ nằm trong handoff. Không mở kênh, không đăng trước khi QLD-65 có quyết định.
+
+## Sửa lỗi nguồn: F1/F4 từng dẫn sai tài liệu
+
+Đọc quyết định [QLD-32]: `docs/prd/nutritrack.md` là **nháp QLD-13 đã huỷ**, không phải căn cứ
+nghiệm thu. Bản chốt là PRD QLD-10 (`docs/product/PRD.md`). Vì vậy cách viết cũ "hai bản PRD mâu
+thuẫn 16+ vs 13+" là sai — đã sửa ở 5 tài liệu:
+
+- `claims-register.md`
+  - **F1** viết lại: nêu rõ nguồn nháp đã huỷ; PRD chốt ghi 13–100 nhưng "MVP đề xuất ≥ 18"; **Q1
+    vẫn mở** với Board/CPO. Kết luận giữ nguyên: không nêu tuổi, nhưng **không được tự đổi sang 13+**.
+  - **F4**: PRD chốt 300 món Việt + 700 nguyên liệu; seed 289; Q12 chưa có số publish.
+  - CR-19: "Mâu thuẫn" → **"Chưa chốt Q1"**, người quyết Board/CPO.
+- `approval-packet.md`: mục S5-3 trỏ Q1 thay vì "hai bản PRD"; mẫu phản hồi đổi thành "duyệt câu
+  1–2 (câu 3 chờ Q1)".
+- `README.md`, `asset-briefs.md`, `comment-response-playbook.md`: bỏ cách gọi "hai bản PRD"; người
+  quyết tuổi đổi thành **Board/CPO**.
+
+## Đã kiểm chứng
+
+- `grep -rnE '3 bước|ba thao tác|app nước ngoài|từ 16 tuổi' docs/marketing/social/`: mọi dòng khớp
+  đều là bản gốc `posts-launch.md`, bảng claim, hoặc dòng ghi rõ "chờ Q1/F2/F3" — **không có câu 🔴
+  nào được trình bày như bản dùng ngay**.
+- QLD-66 xác nhận qua API: `status=blocked`, `blockedBy=['QLD-65']`, `assigneeAgentId` = Social.
+- QLD-64/65 xác nhận `assigneeAgentId` đúng CPO/CMO; cả hai đã chuyển `in_progress` (được nhận).
+
+## Không thay đổi
+
+- Không sửa câu chữ `posts-launch.md`; không tạo asset; không tạo `faq-log.md`.
+- Không tự chốt S1–S6, Q1, Q12; không đổi trạng thái claim 🔴 nào.
+
+## Việc tiếp theo
+
+1. Chờ QLD-65 (CMO) và QLD-64 (CPO/Board); không ping lại trong lúc họ đang xử lý.
+2. Khi QLD-65 `done`: QLD-66 tự wake → sản xuất asset, chốt link/UTM với SEO/Frontend, lên lịch.
+3. Khi QLD-64 có kết quả: cập nhật CR-07/CR-19 và câu disclaimer tuổi trước khi dùng.
+4. Push nhánh + mở PR khi có GitHub identity; không merge `main`.

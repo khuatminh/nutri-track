@@ -86,7 +86,8 @@ bài giữ niềm tin.
 
 - Ngắn (caption): `Số liệu dinh dưỡng mang tính tham khảo, không thay thế tư vấn y tế.`
 - Dài (bài có nội dung sức khỏe): dùng nguyên câu trong `landing-copy.md` §7 và §10.
-- Độ tuổi: **chưa dùng** — câu "từ 16 tuổi" đang mâu thuẫn giữa hai bản PRD (F1, CR-19).
+- Độ tuổi: **chưa dùng** — câu "từ 16 tuổi" lấy từ nháp QLD-13 đã huỷ; PRD chốt (QLD-10) vẫn để
+  Q1 mở cho Board/CPO (F1, CR-19).
   Không đưa câu này vào caption/asset cho tới khi CPO chốt tuổi tối thiểu; xem `claims-register.md` §3.
   Phần "dưới 18 không đề xuất giảm cân" là quy tắc sản phẩm, vẫn giữ trong phần trả lời bình luận,
   nhưng phải viết lại cùng lúc với con số tuổi được chốt.

@@ -20,7 +20,7 @@ các câu đó khi chưa có quyết định. Dùng đúng các câu thay thế 
 | Video 16–23 s | "Ba thao tác. Xong bữa trưa." | "Vài thao tác. Xong bữa trưa." |
 | Lời thoại | "Ba thao tác là xong bữa trưa." | "Vài thao tác là xong bữa trưa." |
 | CTA cuối | "Dùng thử miễn phí trong giai đoạn MVP" | "Tìm hiểu NutriTrack" |
-| Disclaimer độ tuổi | "…từ 16 tuổi…" | **Không đưa lên asset** cho tới khi F1 chốt |
+| Disclaimer độ tuổi | "…từ 16 tuổi…" | **Không đưa lên asset** cho tới khi Q1 chốt (F1) |
 
 Không thay các câu này bằng một biến thể tự viết khác. Nếu CMO chốt F2/F3 theo hướng khác, sửa
 bảng này trước rồi mới sửa asset — không sửa trực tiếp trong file thiết kế.

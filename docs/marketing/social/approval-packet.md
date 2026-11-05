@@ -106,10 +106,11 @@ hoặc bất kỳ cam kết pháp lý nào chưa được duyệt.
    > `Số liệu dinh dưỡng mang tính tham khảo, không thay thế tư vấn y tế.`
 2. Dài (bài/bài viết có nội dung sức khỏe):
    > `NutriTrack là công cụ theo dõi dinh dưỡng, không phải dịch vụ tư vấn y tế. Số liệu dinh dưỡng mang tính tham khảo và có thể sai lệch theo khẩu phần, nguyên liệu, cách chế biến.`
-3. Độ tuổi (bài có nội dung cân nặng): **chưa duyệt — chờ F1.** Câu đang có
-   `NutriTrack dành cho người từ 16 tuổi; …` **không dùng được** vì hai bản PRD ghi 16+ và 13+
-   khác nhau (CR-19). CPO/Product chốt một con số, ghi vào cả hai file, rồi Social mới điền lại câu
-   này. Trong lúc chờ: không nhắc tuổi trong caption, không đưa lên asset.
+3. Độ tuổi (bài có nội dung cân nặng): **chưa duyệt — chờ Q1 (F1).** Câu đang có
+   `NutriTrack dành cho người từ 16 tuổi; …` lấy từ **nháp QLD-13 đã huỷ**, không dùng được. PRD
+   chốt QLD-10 (§8.1) ghi 13–100 nhưng "MVP đề xuất ≥ 18", và Q1 vẫn mở với Board/CPO. CPO/Board
+   chốt Q1, ghi vào PRD, rồi Social mới điền lại câu này. Trong lúc chờ: không nhắc tuổi trong
+   caption, không đưa lên asset.
 
 **Nguồn:** câu 1–2 lấy từ `content/landing/landing-copy.md` §10; câu 3 từ §7 và PRD. Cần Legal/CMO
 xác nhận lần cuối (trùng C6).
@@ -150,7 +151,7 @@ S1: [ ] NutriTrack + "Ăn gì, biết ngay."   [ ] Phương án khác: ______
 S2: [ ] "Miễn phí trong giai đoạn MVP"     [ ] Chưa nói về giá
 S3: [ ] Không nêu số món                   [ ] Được nêu số: ______ (ngày chốt: ____)
 S4: [ ] Giữ câu an toàn                    [ ] Duyệt câu khẳng định (Legal đã xác nhận)
-S5: [ ] Duyệt nguyên 3 câu disclaimer      [ ] Sửa: ______
+S5: [ ] Duyệt câu 1–2 (câu 3 chờ Q1)   [ ] Sửa: ______
 S6: Kênh mở đợt 1: ______
     Người đăng: ______  Người duyệt: ______  Trực bình luận 24h: ______
 Ngày dự kiến đăng bài đầu: ______

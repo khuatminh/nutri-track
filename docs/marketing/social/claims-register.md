@@ -50,7 +50,7 @@
 | CR-16 | "ghi bữa và nước" | Zalo | Tính năng | PRD US-15/16 (nước), US-07/08 (nhật ký) | 🟢 | Giữ |
 | CR-17 | "mục tiêu calo–macro" | Zalo, S-01 | Tính năng | PRD US-05 | 🟢 | Giữ |
 | CR-18 | "Trong giai đoạn MVP, NutriTrack miễn phí." | S-01 CTA, FAQ, Zalo | Thương mại | PRD: thanh toán/gói trả phí ngoài phạm vi MVP; không cam kết vĩnh viễn | 🔴 | Chờ S2 (CMO + Product); tuyệt đối không thêm "mãi mãi/trọn đời/100%" |
-| CR-19 | "từ 16 tuổi; dưới 18 không đề xuất giảm cân" | Zalo | An toàn/độ tuổi | **Mâu thuẫn** — xem F1 | 🔴 | Product/CPO chốt tuổi tối thiểu; sau đó viết lại đúng một câu |
+| CR-19 | "từ 16 tuổi; dưới 18 không đề xuất giảm cân" | Zalo | An toàn/độ tuổi | **Chưa chốt Q1** — xem F1 | 🔴 | Board/CPO chốt Q1; sau đó viết lại đúng một câu |
 | CR-20 | "Số liệu dinh dưỡng mang tính tham khảo, không thay thế tư vấn y tế." | Cuối mọi bài | Disclaimer | `docs/product/PRD.md` §5.5 + US-05.7; `docs/prd/nutritrack.md` §3.0; landing §10/§11 | 🟡 | Chờ S5/Legal duyệt **nguyên văn**; chốt câu ngắn + câu dài (F5) |
 | CR-21 | "Mình đang dùng NutriTrack cho việc này…" | S-05 | Trải nghiệm cá nhân | Không có bằng chứng trong tài liệu | 🔴 | Chỉ dùng nếu người đăng thật sự đã dùng; nếu không, đổi sang "Mình đang thử một công cụ…" hoặc bỏ |
 | CR-22 | "thường chỉ vài món là phủ phần lớn bữa ăn" | S-05 | Dinh dưỡng | Không có nguồn nội bộ; là quan sát phổ biến nhưng chưa được chuyên gia duyệt | 🟡 | Ghi là trải nghiệm cá nhân ("với mình") hoặc bỏ; nếu giữ như một khẳng định chung, cần chuyên gia dinh dưỡng |
@@ -61,16 +61,25 @@
 
 ## 3. Năm điểm phát hiện khi đối chiếu
 
-### F1 — Độ tuổi tối thiểu đang mâu thuẫn giữa các tài liệu (chặn CR-19)
+### F1 — Độ tuổi tối thiểu chưa có quyết định cuối (chặn CR-19)
 
-| Nguồn | Câu | Hệ quả cho social |
+**Đối chiếu lại 05/11/2026 với quyết định [QLD-32](/QLD/issues/QLD-32#document-decision):**
+
+| Nguồn | Câu | Trạng thái |
 |---|---|---|
-| `docs/prd/nutritrack.md` §3.0 | "tuổi 16–80 (dưới 18: cảnh báo…)" | Khớp câu "từ 16 tuổi" đang có |
-| `docs/product/PRD.md` §8.1 | "Tuổi 13–100 (MVP đề xuất cho người ≥ 18…; 13–17 hiện cảnh báo)" | Câu "từ 16 tuổi" **sai** nếu bản này là bản chốt |
-| `docs/product/PRD.md` Q1 | "Cho đăng ký từ 13 tuổi nhưng < 18 chỉ cảnh báo…" | Lại là 13+, không phải 16+ |
+| `docs/prd/nutritrack.md` §3.0 | "tuổi 16–80 (dưới 18: cảnh báo…)" | **Nháp QLD-13 đã huỷ** — không phải căn cứ nghiệm thu, không dùng để đối chiếu |
+| PRD QLD-10 (`docs/product/PRD.md`) §8.1 | "Tuổi 13–100 (MVP đề xuất cho người ≥ 18…; 13–17 hiện cảnh báo)" | Bản chốt |
+| PRD QLD-10, câu hỏi mở Q1 | "Cho đăng ký từ 13 tuổi nhưng < 18 chỉ cảnh báo…"; người quyết: **Board/CPO** | **Chưa chốt** |
 
-**Đề nghị:** Product/CPO chốt một con số và ghi vào cả hai file trước khi Social dùng câu giới hạn
-tuổi. Trong lúc chờ, Zalo/S-10 không gửi; các bài khác không nhắc tuổi.
+QLD-32 §4 đã có quy tắc tạm cho Engineering (13–17 dùng được, ẩn mục tiêu giảm cân; <13 chặn) để
+sửa QLD-25, nhưng Q1 **vẫn mở** và được xếp vào cổng "trước phát hành công khai". Vì vậy:
+
+- Câu "từ 16 tuổi" **chắc chắn sai** ở mọi phương án.
+- Nhưng **không được tự đổi thành "từ 13 tuổi"**: Q1 chưa chốt, và §8.1 đang đề xuất ≥ 18 cho MVP.
+
+**Đề nghị:** Board/CPO chốt Q1 và cập nhật PRD QLD-10 trước khi Social viết lại CR-19. Trong lúc
+chờ: không nêu con số tuổi trong caption/asset; Zalo/S-10 không gửi; câu hỏi tuổi xử lý mức B
+(`comment-response-playbook.md`).
 
 ### F2 — "Ba thao tác" là mục tiêu, chưa phải kết quả (chặn CR-04, CR-05)
 
@@ -88,11 +97,14 @@ phiên bản/ngày. Social không nên biến luận điểm thành câu khẳng
 **Đề nghị:** bỏ tên/ám chỉ đối thủ khỏi hook và caption; kể trải nghiệm của người đăng nếu có thật.
 Nếu CMO muốn giữ, cần bằng chứng kiểm tra tại thời điểm đăng.
 
-### F4 — Số món trong hai bản PRD không khớp (không chặn bài, nhưng chặn mọi con số)
+### F4 — Số món: PRD chốt 300/700, seed mới 289, chưa có số được công bố
 
-- `docs/product/PRD.md` mục tiêu: **≥ 300 món Việt + ≥ 700 thực phẩm/nguyên liệu chung**.
-- `docs/prd/nutritrack.md` US-LOG-01: **≥ 1500 món, trong đó ≥ 500 món Việt**.
-- Seed đo được: **289 món Việt** (báo cáo `/calo`, 05/11/2026).
+- PRD QLD-10, Q12: **≥ 300 món Việt + ≥ 700 thực phẩm/nguyên liệu chung**.
+- Seed đo tại SHA `5293671`: **289 mục**, 100% gắn `isVietnamese=true`; **0 mục nguyên liệu chung
+  (USDA)** — xem [QLD-32](/QLD/issues/QLD-32#document-decision).
+- `docs/prd/nutritrack.md` (≥ 1500 món / ≥ 500 món Việt) là **nháp QLD-13 đã huỷ**, không dùng.
+- CPO khuyến nghị bổ sung đủ trước Go; nếu giảm ngưỡng thì phải Board duyệt. Q12 vì vậy **chưa có
+  con số publish**.
 
 Social hiện **không nêu con số nào** — giữ nguyên như vậy. Khi Product chốt con số publish, cập nhật
 CR-07 và chỉ dùng đúng con số đã chốt, kèm ngày đo.
@@ -108,7 +120,7 @@ câu, không phải một chuỗi cố định. Đề xuất chốt 2 chuỗi (c
   `NutriTrack là công cụ theo dõi dinh dưỡng, không phải dịch vụ tư vấn y tế. Số liệu dinh dưỡng mang tính tham khảo và có thể sai lệch theo khẩu phần, nguyên liệu, cách chế biến.`
 
 Câu dài ghép từ 2 bullet ở landing §10; không thêm nội dung mới. Câu giới hạn tuổi **để trống**
-cho tới khi F1 được chốt.
+cho tới khi Q1 được chốt.
 
 ## 4. Kiểm tra tự động trước khi đăng
 
