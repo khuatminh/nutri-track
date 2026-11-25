@@ -1,0 +1,214 @@
+From 47c82a4df38e9b3fb1ea1625ba0f6c2503bc66f1 Mon Sep 17 00:00:00 2001
+From: SEO & Growth <seo@paperclip.local>
+Date: Thu, 5 Nov 2026 01:52:40 +0700
+Subject: [PATCH] =?UTF-8?q?feat(seo):=20robots/sitemap=20routes=20+=20meta?=
+ =?UTF-8?q?dataBase=20+=20noindex=20khu=20v=E1=BB=B1c=20sau=20=C4=91=C4=83?=
+ =?UTF-8?q?ng=20nh=E1=BA=ADp=20(QLD-50)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/app/(app)/layout.tsx    |  5 +++++
+ src/app/(auth)/layout.tsx   |  5 +++++
+ src/app/layout.tsx          | 16 ++++++++++++++--
+ src/app/onboarding/page.tsx |  3 ++-
+ src/app/robots.ts           | 33 +++++++++++++++++++++++++++++++++
+ src/app/sitemap.ts          | 18 ++++++++++++++++++
+ src/lib/seo.ts              | 34 ++++++++++++++++++++++++++++++++++
+ 7 files changed, 111 insertions(+), 3 deletions(-)
+ create mode 100644 src/app/robots.ts
+ create mode 100644 src/app/sitemap.ts
+ create mode 100644 src/lib/seo.ts
+
+diff --git a/src/app/(app)/layout.tsx b/src/app/(app)/layout.tsx
+index 3ff3a6f..128c6f2 100644
+--- a/src/app/(app)/layout.tsx
++++ b/src/app/(app)/layout.tsx
+@@ -1,4 +1,5 @@
+ import { redirect } from "next/navigation";
++import type { Metadata } from "next";
+ import { BottomNav, Sidebar } from "@/components/layout/nav";
+ import { OnlineBanner } from "@/components/layout/online-banner";
+ import { RemindersRunner } from "@/components/reminders/runner";
+@@ -6,6 +7,10 @@ import { ToastProvider } from "@/components/ui/toast";
+ import { requireUser } from "@/server/auth";
+ import { getProfile } from "@/server/profile/service";
+ import { listReminders } from "@/server/reminders/service";
++import { NOINDEX } from "@/lib/seo";
++
++// QLD-50: toàn bộ nội dung app nằm sau đăng nhập, không index.
++export const metadata: Metadata = { robots: NOINDEX };
+ 
+ export default async function AppLayout({ children }: { children: React.ReactNode }) {
+   const user = await requireUser();
+diff --git a/src/app/(auth)/layout.tsx b/src/app/(auth)/layout.tsx
+index 9ac0401..902424f 100644
+--- a/src/app/(auth)/layout.tsx
++++ b/src/app/(auth)/layout.tsx
+@@ -1,5 +1,10 @@
+ import { redirect } from "next/navigation";
++import type { Metadata } from "next";
+ import { getSession } from "@/server/auth";
++import { NOINDEX } from "@/lib/seo";
++
++// QLD-50: 4 trang auth gần trùng nội dung — không để Google index.
++export const metadata: Metadata = { robots: NOINDEX };
+ 
+ export default async function AuthLayout({ children }: { children: React.ReactNode }) {
+   if (await getSession()) redirect("/hom-nay");
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index fc9490c..9bdb7bd 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
+ import { Be_Vietnam_Pro } from "next/font/google";
+ import { cookies, headers } from "next/headers";
+ import { THEME_COOKIE, THEME_INIT_SCRIPT, type ThemePref } from "@/lib/theme";
++import { APP_URL } from "@/lib/seo";
+ import "./globals.css";
+ 
+ const font = Be_Vietnam_Pro({
+@@ -12,8 +13,19 @@ const font = Be_Vietnam_Pro({
+ });
+ 
+ export const metadata: Metadata = {
+-  title: { default: "NutriTrack", template: "%s · NutriTrack" },
+-  description: "Quản lý dinh dưỡng cá nhân cho người Việt",
++  // QLD-50: origin tuyệt đối cho canonical/OG. Thiếu metadataBase thì OG image
++  // và canonical tương đối bị trình thu thập bỏ qua.
++  metadataBase: new URL(APP_URL),
++  applicationName: "NutriTrack",
++  title: { default: "NutriTrack — Đếm calo món Việt", template: "%s · NutriTrack" },
++  description:
++    "Tra calo và macro của 289 món Việt, ghi bữa ăn trong 30 giây. Số liệu tham khảo từ Viện Dinh dưỡng và USDA FDC.",
++  openGraph: {
++    type: "website",
++    locale: "vi_VN",
++    siteName: "NutriTrack",
++  },
++  twitter: { card: "summary_large_image" },
+ };
+ 
+ export const viewport: Viewport = {
+diff --git a/src/app/onboarding/page.tsx b/src/app/onboarding/page.tsx
+index ceefcbb..0b3e0c4 100644
+--- a/src/app/onboarding/page.tsx
++++ b/src/app/onboarding/page.tsx
+@@ -4,8 +4,9 @@ import { OnboardingWizard } from "@/components/onboarding/wizard";
+ import { ToastProvider } from "@/components/ui/toast";
+ import { requireUser } from "@/server/auth";
+ import { getProfile } from "@/server/profile/service";
++import { NOINDEX } from "@/lib/seo";
+ 
+-export const metadata: Metadata = { title: "Bắt đầu" };
++export const metadata: Metadata = { title: "Bắt đầu", robots: NOINDEX };
+ 
+ export default async function Page() {
+   const u = await requireUser();
+diff --git a/src/app/robots.ts b/src/app/robots.ts
+new file mode 100644
+index 0000000..1f80e3f
+--- /dev/null
++++ b/src/app/robots.ts
+@@ -0,0 +1,33 @@
++import type { MetadataRoute } from "next";
++import { APP_URL, PUBLIC_ROUTES } from "@/lib/seo";
++
++/**
++ * QLD-50 — robots.txt
++ *
++ * Chỉ chặn các route không có giá trị tìm kiếm (app sau đăng nhập + auth + API).
++ * Các trang này còn được chặn index bằng meta tag trong layout tương ứng.
++ *
++ * `Sitemap:` chỉ xuất hiện khi đã có route public thật — không trỏ Google tới
++ * một sitemap rỗng (xem `PUBLIC_ROUTES`).
++ */
++export default function robots(): MetadataRoute.Robots {
++  return {
++    rules: [
++      {
++        userAgent: "*",
++        allow: "/",
++        disallow: [
++          "/api/",
++          "/onboarding",
++          "/hom-nay",
++          "/nhat-ky",
++          "/can-nang",
++          "/ho-so",
++          "/bao-cao",
++          "/cong-thuc",
++        ],
++      },
++    ],
++    ...(PUBLIC_ROUTES.length > 0 ? { sitemap: `${APP_URL}/sitemap.xml` } : {}),
++  };
++}
+diff --git a/src/app/sitemap.ts b/src/app/sitemap.ts
+new file mode 100644
+index 0000000..660aa56
+--- /dev/null
++++ b/src/app/sitemap.ts
+@@ -0,0 +1,18 @@
++import type { MetadataRoute } from "next";
++import { APP_URL, PUBLIC_ROUTES } from "@/lib/seo";
++
++/**
++ * QLD-50 — sitemap.xml
++ *
++ * Danh sách rỗng hiện tại là trạng thái đúng: NutriTrack chưa có route public
++ * (mọi trang nội dung đều nằm sau đăng nhập). Khi `/calo/[slug]` được duyệt,
++ * thêm slug vào `PUBLIC_ROUTES` và sitemap tự cập nhật — không submit sitemap
++ * rỗng lên Search Console.
++ */
++export default function sitemap(): MetadataRoute.Sitemap {
++  return PUBLIC_ROUTES.map((path) => ({
++    url: `${APP_URL}${path}`,
++    changeFrequency: "monthly",
++    priority: path === "/" ? 1 : 0.7,
++  }));
++}
+diff --git a/src/lib/seo.ts b/src/lib/seo.ts
+new file mode 100644
+index 0000000..db8aaf5
+--- /dev/null
++++ b/src/lib/seo.ts
+@@ -0,0 +1,34 @@
++import type { Metadata } from "next";
++
++/**
++ * Cấu hình SEO dùng chung (QLD-50).
++ *
++ * `APP_URL` là nguồn duy nhất cho origin tuyệt đối: canonical, OG URL và
++ * `robots.txt` phải cùng một origin, nếu lệch nhau Google sẽ coi là bản sao.
++ */
++const RAW_APP_URL = process.env.APP_URL ?? "http://localhost:3000";
++
++export const APP_URL = RAW_APP_URL.replace(/\/+$/, "");
++
++/** Ghép path tương đối thành URL tuyệt đối cho canonical/OG. */
++export function absoluteUrl(path = "/"): string {
++  return new URL(path, `${APP_URL}/`).toString();
++}
++
++/**
++ * Trang sau đăng nhập (app, auth, onboarding) không có giá trị tìm kiếm và
++ * trùng nội dung. Chặn index bằng meta tag; `robots.txt` chỉ là lớp phụ.
++ */
++export const NOINDEX: Metadata["robots"] = {
++  index: false,
++  follow: false,
++  nocache: true,
++  googleBot: { index: false, follow: false, noimageindex: true },
++};
++
++/**
++ * Route công khai được phép index. Hiện **rỗng có chủ đích** vì NutriTrack
++ * chưa có trang public nào (xem `docs/marketing/seo-baseline-audit.md` §3 P1).
++ * Khi route `/calo/[slug]` được duyệt, thêm slug vào đây — sitemap tự sinh.
++ */
++export const PUBLIC_ROUTES: string[] = [];
+-- 
+2.51.1
+

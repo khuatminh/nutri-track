@@ -1,0 +1,40 @@
+{
+  "startup": {
+    "label": "Startup phần mềm",
+    "description": "Đội nhỏ làm sản phẩm phần mềm: điều hành, kỹ thuật, marketing.",
+    "goal": "Ra mắt phiên bản đầu tiên của sản phẩm",
+    "project": "MVP",
+    "agents": [
+      {"key": "ceo", "name": "CEO", "role": "ceo", "title": "Chief Executive Officer", "dept": "Ban điều hành",
+       "capabilities": "Đặt mục tiêu, chia việc cho đội, tổng hợp tiến độ"},
+      {"key": "dev", "name": "Kỹ sư", "role": "engineer", "title": "Software Engineer", "dept": "Kỹ thuật", "reportsTo": "ceo",
+       "capabilities": "Viết code, sửa lỗi, viết test"},
+      {"key": "mkt", "name": "Marketer", "role": "cmo", "title": "Growth Marketer", "dept": "Marketing", "reportsTo": "ceo",
+       "capabilities": "Viết nội dung, lên kế hoạch ra mắt, mạng xã hội"}
+    ]
+  },
+  "agency": {
+    "label": "Agency sáng tạo",
+    "description": "Agency nhỏ làm thiết kế và nội dung cho khách hàng.",
+    "goal": "Hoàn thành bộ nhận diện và nội dung cho khách hàng đầu tiên",
+    "project": "Khách hàng đầu tiên",
+    "agents": [
+      {"key": "lead", "name": "Account Lead", "role": "ceo", "title": "Account Lead", "dept": "Ban điều hành",
+       "capabilities": "Nhận brief, chia việc, duyệt sản phẩm trước khi giao"},
+      {"key": "designer", "name": "Designer", "role": "designer", "title": "Visual Designer", "dept": "Thiết kế", "reportsTo": "lead",
+       "capabilities": "Moodboard, bảng màu, mô tả bố cục"},
+      {"key": "writer", "name": "Copywriter", "role": "general", "title": "Content Writer", "dept": "Marketing", "reportsTo": "lead",
+       "capabilities": "Viết slogan, bài đăng, kịch bản ngắn"}
+    ]
+  },
+  "solo": {
+    "label": "Một trợ lý",
+    "description": "Một agent duy nhất để thử nhanh.",
+    "goal": "Thử giao việc cho một agent AI",
+    "project": "Thử nghiệm",
+    "agents": [
+      {"key": "ceo", "name": "Trợ lý", "role": "ceo", "title": "AI Assistant", "dept": "Ban điều hành",
+       "capabilities": "Nghiên cứu, viết, tóm tắt, lên kế hoạch"}
+    ]
+  }
+}

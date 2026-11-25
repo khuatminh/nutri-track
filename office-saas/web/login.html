@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập · Agent Office</title><link rel="stylesheet" href="/style.css">
+<style>
+body{display:flex;flex-direction:column;align-items:center;padding:64px 16px}
+.box{width:100%;max-width:400px;border:1px solid var(--line);border-radius:12px;padding:28px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:var(--r);background:#262626;margin-bottom:10px}
+.tabs a{height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--mut);font-weight:500}
+.tabs a[aria-current]{background:var(--bg);color:var(--fg)}
+.tpl{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border-radius:var(--r);border:1px solid var(--line);cursor:pointer}
+.tpl:has(input:checked){background:#262626;border-color:rgba(255,255,255,.35)}
+.tpl input{position:absolute;opacity:0;width:1px;height:1px}
+.tpl .row{display:flex;justify-content:space-between;font-weight:500}
+.tpl small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+form .btn{width:100%;margin-top:18px}
+</style></head>
+<body>
+<a class="brand" href="/" style="margin-bottom:32px"><span class="mark"><svg class="i" viewBox="0 0 24 24" stroke="#fff" style="width:14px;height:14px" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></span>Agent Office</a>
+<div class="box">
+  <nav class="tabs" aria-label="Chọn biểu mẫu"><a href="#" id="t-login">Đăng nhập</a><a href="#signup" id="t-signup">Tạo công ty</a></nav>
+
+  <form id="login">
+    <label for="le">Email</label><input id="le" type="email" autocomplete="email" placeholder="ban@congty.vn" required>
+    <label for="lp">Mật khẩu</label><input id="lp" type="password" autocomplete="current-password" required>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn">Đăng nhập</button>
+  </form>
+
+  <form id="signup" hidden>
+    <label for="se">Email</label><input id="se" type="email" autocomplete="email" placeholder="ban@congty.vn" required>
+    <label for="sp">Mật khẩu</label><input id="sp" type="password" minlength="8" autocomplete="new-password" placeholder="Tối thiểu 8 ký tự" required>
+    <label for="sn">Tên công ty</label><input id="sn" maxlength="60" placeholder="Công ty của tôi" required>
+    <fieldset><legend>Mẫu công ty</legend><div id="tpls"></div></fieldset>
+    <p class="err" id="serr" role="alert"></p>
+    <button class="btn">Tạo công ty</button>
+  </form>
+</div>
+<p class="mut" style="margin:20px 0 0;font-size:12px;max-width:400px;text-align:center">Bản demo môn học: agent chạy trên máy chủ của nhóm, heartbeat tắt cho đến khi bạn giao việc.</p>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const show=()=>{ const s=location.hash==='#signup'; $('signup').hidden=!s; $('login').hidden=s;
+  $('t-signup').toggleAttribute('aria-current',s); $('t-login').toggleAttribute('aria-current',!s); };
+addEventListener('hashchange',show); show();
+fetch('/templates').then(r=>r.json()).then(t=>{
+  $('tpls').innerHTML=Object.entries(t).map(([k,v],i)=>`<label class="tpl"><input type="radio" name="tpl" value="${k}"${i?'':' checked'}>
+    <span class="row"><span>${esc(v.label)}</span><span class="mut" style="font-weight:400;font-size:12px">${v.agents.length} agent</span></span>
+    <small>${esc(v.agents.join(' · '))}</small></label>`).join(''); });
+async function post(url,body,errEl,btn){
+  btn.disabled=true; errEl.textContent='';
+  try{ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const j=await r.json(); if(!r.ok) throw new Error(j.error||r.status); location.href='/app.html'; }
+  catch(e){ errEl.textContent=e.message; btn.disabled=false; btn.textContent=btn.dataset.label||btn.textContent; }
+}
+$('login').onsubmit=e=>{ e.preventDefault(); post('/auth/login',{email:$('le').value,password:$('lp').value},$('lerr'),e.submitter); };
+$('signup').onsubmit=e=>{ e.preventDefault(); const b=e.submitter; b.dataset.label=b.textContent; b.textContent='Đang tạo đội agent…';
+  const tpl=(document.querySelector('input[name=tpl]:checked')||{}).value;
+  post('/auth/signup',{email:$('se').value,password:$('sp').value,companyName:$('sn').value,template:tpl},$('serr'),b); };
+</script></body></html>

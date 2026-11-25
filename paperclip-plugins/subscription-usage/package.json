@@ -1,0 +1,15 @@
+{
+  "name": "qlda-subscription-usage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hiện usage các gói subscription (Claude, ChatGPT/Codex) trong Paperclip giống Orca.",
+  "paperclipPlugin": {
+    "manifest": "dist/manifest.js",
+    "worker": "dist/worker.js",
+    "ui": "dist/ui"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
