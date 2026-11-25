@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseClaudeLog, parseCodexLog, summarizeTokens } from "../dist/usage.js";
+import { parseClaudeLog, parseCodexLog, parseOpencodeRows, summarizeTokens } from "../dist/usage.js";
 
 const j = (o) => JSON.stringify(o);
 
@@ -27,8 +27,17 @@ test("gom theo ngày ở múi giờ người xem, bỏ ngày ngoài khoảng", (
     { provider: "codex", ts: "2026-11-18T05:00:00Z", model: "gpt", tokens: 50, output: 5 },
     { provider: "claude", ts: "2026-09-01T00:00:00Z", model: "opus", tokens: 999, output: 0 },
   ], { now, timeZone: "Asia/Ho_Chi_Minh" });
-  assert.deepEqual(s.today, { claude: 10, codex: 0 });
-  assert.deepEqual(s.total, { claude: 10, codex: 50 });
+  assert.deepEqual(s.today, { claude: 10, codex: 0, opencode: 0 });
+  assert.deepEqual(s.total, { claude: 10, codex: 50, opencode: 0 });
   assert.deepEqual(s.daily.map((d) => d.day), ["2026-11-18", "2026-11-19"]);
   assert.equal(s.models[0].id, "codex:gpt");
+});
+
+test("OpenCode: cộng cả reasoning và cache, model kèm provider", () => {
+  const rows = parseOpencodeRows([
+    { time_created: Date.parse("2026-11-19T01:00:00Z"), data: JSON.stringify({ model: { id: "glm", providerID: "opencode-go" }, tokens: { input: 1, output: 2, reasoning: 3, cache: { read: 4, write: 5 } } }) },
+    { time_created: 0, data: "{bad" },
+    { time_created: 0, data: JSON.stringify({ text: "no tokens" }) },
+  ]);
+  assert.deepEqual(rows, [{ provider: "opencode", ts: "2026-11-19T01:00:00.000Z", model: "opencode-go/glm", tokens: 15, output: 5 }]);
 });

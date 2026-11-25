@@ -6,8 +6,13 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-// Office design spec from the SaaS server (LLM-generated). Standalone sim3d has none → defaults.
-const SPEC = await fetch('/office-spec',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+// ?company= picks the company. Office design spec (LLM-generated): inside Paperclip it comes from the
+// office-3d plugin worker (the host checks company access); else from office-saas; standalone → defaults.
+const QS = new URLSearchParams(location.search);
+const PLUGIN_ID = (location.pathname.match(/^\/_plugins\/([^/]+)\//)||[])[1];
+const SPEC = await (PLUGIN_ID && QS.get('company')
+  ? fetch(`/api/plugins/${PLUGIN_ID}/data/spec`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({companyId:QS.get('company'),params:{}})}).then(r=>r.ok?r.json():{}).then(j=>j.data||{})
+  : fetch('/office-spec',{cache:'no-store'}).then(r=>r.ok?r.json():{})).catch(()=>({}));
 
 /* ============================================================
    Utilities
@@ -51,7 +56,7 @@ let slowAt=0;
 const companyPath=()=>'/companies/'+companyId;
 async function pollOnce(){
   try{
-    if(!companyId){ const cs=await jget('/companies'); DATA.company=cs[0]; companyId=cs[0]&&cs[0].id; }
+    if(!companyId){ const cs=await jget('/companies'); const c=cs.find(x=>x.id===QS.get('company'))||cs[0]; DATA.company=c; companyId=c&&c.id; }
     const B=companyPath();
     const [agents,runs]=await Promise.all([jget(B+'/agents'),jget(B+'/heartbeat-runs?limit='+LIVE_RUNS)]);
     Object.assign(DATA,{agents,runs,ok:true,at:Date.now()});
@@ -530,7 +535,7 @@ ZONES.forEach(z=>{
   const pl=new THREE.PointLight(z.color, 10, 17, 2); pl.position.set(z.cx,4.1,z.cz); scene.add(pl); zoneLights.push(pl); z.light=pl;
   // label
   const el=document.createElement('div'); el.className='zl'; el.style.setProperty('--c',hex(z.color));
-  el.innerHTML=`${z.name}<span>0</span>`;
+  el.innerHTML=`${esc(z.name)}<span>0</span>`;
   const lab=new CSS2DObject(el); lab.position.set(z.cx,3.9,z.cz); scene.add(lab);
   z.labelEl=el; z.labelCount=el.querySelector('span');
 });
@@ -922,7 +927,7 @@ function clearSel(){ selZone=null; selEmp=null; follow=null; renderPanel(); mark
 const dlist=document.getElementById('dlist'), panel=document.getElementById('panel');
 ZONES.forEach(z=>{
   const d=document.createElement('div'); d.className='dept'; d.style.setProperty('--c',hex(z.color)); d.dataset.id=z.id;
-  d.innerHTML=`<span class="dot"></span><div class="nm">${z.name}<small>${z.en}</small><div class="bar"><i></i></div></div><span class="ct">–</span>`;
+  d.innerHTML=`<span class="dot"></span><div class="nm">${esc(z.name)}<small>${z.en}</small><div class="bar"><i></i></div></div><span class="ct">–</span>`;
   d.onclick=()=>selectZone(z); dlist.appendChild(d); z.listEl=d;
 });
 function markDept(){ ZONES.forEach(z=>z.listEl.classList.toggle('sel',z===selZone)); }
@@ -934,7 +939,7 @@ function renderPanel(){
   panel.classList.add('show'); const z=selZone; panel.style.setProperty('--c',hex(z.color));
   if(selEmp){
     const e=selEmp, d=e.data, mg=agentById(d.reportsTo);
-    panel.innerHTML=`<div class="hd"><div class="sw" style="display:grid;place-items:center;font-weight:800;color:#06101a">${esc(initials(d.name))}</div><div><b>${esc(d.name)}</b><small>${esc(d.title||d.role)} · ${z.name}</small></div><button class="x" id="px">✕</button></div>
+    panel.innerHTML=`<div class="hd"><div class="sw" style="display:grid;place-items:center;font-weight:800;color:#06101a">${esc(initials(d.name))}</div><div><b>${esc(d.name)}</b><small>${esc(d.title||d.role)} · ${esc(z.name)}</small></div><button class="x" id="px">✕</button></div>
       <div class="row"><span>Trạng thái</span><span id="e-st"></span></div>
       <div class="row"><span>Vị trí</span><span id="e-loc"></span></div>
       <div class="row"><span>Báo cáo cho</span><span>${mg?esc(mg.name):'—'}</span></div>
@@ -949,7 +954,7 @@ function renderPanel(){
     panel.querySelector('#pb').onclick=()=>{ selEmp=null; follow=null; focusZone(z); renderPanel(); };
     panel.querySelector('#pf').onclick=ev=>{ follow=follow?null:e; ev.target.classList.toggle('on',!!follow); ev.target.textContent=follow?'Đang theo dõi':'Theo dõi'; };
   } else {
-    panel.innerHTML=`<div class="hd"><div class="sw"></div><div><b>${z.name}</b><small>${z.en}</small></div><button class="x" id="px">✕</button></div>
+    panel.innerHTML=`<div class="hd"><div class="sw"></div><div><b>${esc(z.name)}</b><small>${z.en}</small></div><button class="x" id="px">✕</button></div>
       <div class="kpis"><div class="kpi"><b id="k-p">0</b><span>Agent</span></div><div class="kpi"><b id="k-w">0</b><span>Đang chạy</span></div><div class="kpi"><b id="k-o">0</b><span>Bị chặn</span></div></div>
       <h4>Nhân sự (${z.people.length})</h4><div class="people" id="plist"></div>`;
     const pl=panel.querySelector('#plist');

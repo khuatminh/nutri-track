@@ -1,32 +1,39 @@
 # NutriTrack — Sổ đăng ký claim cho bài social (NHÁP NỘI BỘ)
 
-> **Trạng thái: nháp, chưa duyệt, chưa đăng.** Đây là bản đối chiếu nội bộ, không phải tài liệu
-> đã được Legal/CMO thông qua.
+> **Trạng thái (05/11/2026): CMO đã duyệt nội dung S1–S5; CPO/Board chốt Q1-C + Q12; S6 hoãn mở
+> kênh; chưa đăng.** Đây vẫn là bản đối chiếu nội bộ, chưa phải phê duyệt public của Board.
 >
 > Mục đích: mỗi câu trong `posts-launch.md` có một dòng truy vết — câu đó dựa trên nguồn nào,
 > đã đủ cơ sở chưa, ai phải gỡ. Không thay thế `approval-packet.md`; đây là phần bằng chứng
 > để CMO duyệt S1–S6 nhanh hơn.
+>
+> Nguồn quyết định: [QLD-65](/QLD/issues/QLD-65#document-cmo-social-decision) (S1–S5, S6 hoãn),
+> [QLD-64](/QLD/issues/QLD-64) (Q1-C: không nêu tuổi; Q12: không công bố số món).
+> Câu chữ cuối: `final-copy.md`.
 
 **Quy ước trạng thái**
 
 | Ký hiệu | Nghĩa | Được đăng? |
 |---|---|---|
-| 🟢 | Có cơ sở trong tài liệu sản phẩm hiện có, không phóng đại | Được, sau khi S1–S6 và kênh được duyệt |
+| 🟢 | Có cơ sở trong tài liệu sản phẩm hiện có, không phóng đại | Được, sau khi Board duyệt public + kênh/S6 được duyệt |
 | 🟡 | Dùng được nhưng phải sửa câu chữ hoặc kèm điều kiện | Chỉ sau khi sửa đúng như cột "Việc phải làm" |
 | 🔴 | Chưa có cơ sở, mâu thuẫn nguồn, hoặc cần người có thẩm quyền chốt | **Không đăng** |
+| ⚪ | Bỏ — không dùng câu gốc; đã thay bằng biến thể an toàn | Không còn chặn vì câu gốc không được dùng |
 
 ## 1. Tổng hợp nhanh
 
 - **26 mục** được rà trong `posts-launch.md` (24 claim + 2 mục kiểm tra phủ định).
-- **13 🟢** (gồm 2 mục kiểm tra phủ định) · **4 🟡** · **9 🔴**.
-- 9 mục 🔴 chặn S-01 (mở bài), S-02 (video), S-07 (3 bước), Zalo S-10, cùng câu giới hạn tuổi
-  và câu "mình đang dùng" ở S-05.
-- 5 phát hiện mới cần quyết định (mục 3) — trong đó **1 mâu thuẫn về độ tuổi** và **1 mâu thuẫn
-  về số món** giữa hai bản PRD. Không tự chọn bên nào.
+- **19 🟢 · 0 🟡 · 1 🔴 · 6 ⚪ bỏ.**
+- Mục 🔴 còn lại: **CR-23** ("NutriTrack đã mở dùng thử" ở Zalo S-10) — chưa có mốc launch thật,
+  nên Zalo **không gửi**. Không còn 🔴 nào chặn S-01/S-02/S-03.
+- 6 mục ⚪ là các câu gốc không được dùng: so sánh đối thủ (CR-02/03), "ba thao tác"/"3 bước"
+  (CR-04/05), "mình đang dùng NutriTrack" (CR-21), câu khẳng định dinh dưỡng chung (CR-22).
+  Tất cả đã có câu thay trong `final-copy.md` hoặc bị bỏ khỏi bài.
+- 5 phát hiện F1–F5 **đã chốt** ngày 05/11 (xem mục 3): Q1-C không nêu tuổi, Q12 không nêu số món,
+  dùng "vài thao tác", bỏ so sánh đối thủ, S5 duyệt nguyên văn 2 câu disclaimer.
 - **Rà lan toả 05/11:** đã quét `README.md`, `asset-briefs.md`, `approval-packet.md`,
-  `utm-and-link-plan.md` (mục 4, kiểm tra 6). Không còn câu 🔴 nào được trình bày như bản dùng ngay:
-  hook so sánh đối thủ, "ba thao tác"/"3 bước" và câu độ tuổi trong brief/README/gói duyệt đã được
-  thay bằng biến thể an toàn hoặc đánh dấu "chờ F1/F2/F3". `posts-launch.md` giữ nguyên bản gốc.
+  `utm-and-link-plan.md`, và bản sản xuất `final-copy.md`. Không còn câu 🔴 nào được trình bày như
+  bản dùng ngay. `posts-launch.md` vẫn là bản gốc để truy vết; câu cuối nằm ở `final-copy.md`.
 
 ## 2. Bảng claim
 

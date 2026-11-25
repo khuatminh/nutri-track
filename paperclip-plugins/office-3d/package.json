@@ -1,0 +1,15 @@
+{
+  "name": "qlda-office-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Văn phòng 3D trong Paperclip: agent thật đi lại, ngồi bàn khi chạy; AI dựng phong cách văn phòng theo mô tả.",
+  "paperclipPlugin": {
+    "manifest": "dist/manifest.js",
+    "worker": "dist/worker.js",
+    "ui": "dist/ui"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

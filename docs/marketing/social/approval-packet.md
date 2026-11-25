@@ -1,6 +1,7 @@
 # NutriTrack — Gói duyệt social trước bài đầu tiên (NHÁP NỘI BỘ)
 
-> **Trạng thái: chưa duyệt, chưa đăng.** Tài liệu này gom 6 điểm S1–S6 trong `README.md`
+> **Trạng thái (05/11/2026): CMO đã duyệt nội dung S1–S5; S6 hoãn mở kênh; chưa đăng.**
+> Board chưa duyệt gói public cụ thể. Tài liệu này gom 6 điểm S1–S6 trong `README.md`
 > thành một lượt quyết định, để CMO/Board chốt nhanh thay vì đọc lại toàn bộ bộ nháp.
 >
 > Mỗi mục gồm: cần chốt gì · đề xuất · câu chữ dùng ngay nếu duyệt · điều kiện phải kiểm tra.
@@ -22,6 +23,9 @@
 
 **Đề xuất cách duyệt:** CMO trả lời theo mẫu ở cuối file. Mục nào chưa chốt thì Social giữ
 nguyên trạng thái nháp, không đăng.
+
+**Kết quả 05/11/2026:** S1–S5 đã được CMO duyệt (xem bảng cuối file); S6 hoãn mở kênh.
+Đây là duyệt **nội bộ** — chưa phải phê duyệt public của Board.
 
 ---
 
@@ -161,11 +165,16 @@ Ngày dự kiến đăng bài đầu: ______
 
 | # | Người duyệt | Ngày | Kết quả | Câu chữ đã chốt |
 |---|---|---|---|---|
-| S1 |  |  |  |  |
-| S2 |  |  |  |  |
-| S3 |  |  |  |  |
-| S4 |  |  |  |  |
-| S5 |  |  |  |  |
-| S6 |  |  |  |  |
+| S1 | CMO (QLD-65) | 05/11/2026 | **Duyệt** | NutriTrack + "Ăn gì, biết ngay." |
+| S2 | CMO (QLD-65) | 05/11/2026 | **Duyệt** | "Trong giai đoạn MVP, NutriTrack miễn phí."; CTA "Dùng thử miễn phí trong giai đoạn MVP" |
+| S3 | CMO (QLD-65) + CPO Q12 (QLD-64) | 05/11/2026 | **Duyệt không nêu số** | "các món Việt quen thuộc" |
+| S4 | CMO (QLD-65) | 05/11/2026 | **Giữ câu an toàn** | Chưa duyệt câu khẳng định "không bán dữ liệu" |
+| S5 | CMO (QLD-65) | 05/11/2026 | **Duyệt câu 1–2** | Hai câu disclaimer ngắn/dài nguyên văn |
+| S5-3 | CPO Q1-C (QLD-64) | 05/11/2026 | **Không nêu tuổi** | Khi bị hỏi: "Chính sách độ tuổi sử dụng NutriTrack đang được rà soát và chưa được công bố chính thức." |
+| S6 | CMO (QLD-65) | 05/11/2026 | **Hoãn mở kênh** | Người giữ tài khoản/đăng/trực 24h/dự phòng: chưa xác nhận; ngày đăng: chưa chốt |
+| Public | Board | **chưa duyệt** | **Chưa được đăng** | Cần duyệt gói caption + asset + link + ngày |
 
-> Khi bảng này còn trống, mọi file trong `docs/marketing/social/` vẫn là **nháp nội bộ**.
+> Bảng này đã có quyết định nội bộ, nhưng **chưa có phê duyệt public của Board**. Mọi file trong
+> `docs/marketing/social/` vẫn là **nháp nội bộ** cho tới khi Board duyệt và S6 được điền đủ.
+> Nguồn đầy đủ: [QLD-65](/QLD/issues/QLD-65#document-cmo-social-decision),
+> [QLD-64](/QLD/issues/QLD-64).

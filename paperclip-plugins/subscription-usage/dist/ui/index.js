@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { usePluginData, useHostNavigation, DataTable, Spinner } from "@paperclipai/plugin-sdk/ui";
 
 const h = React.createElement;
+const NAMES = { claude: "Claude", codex: "Codex", opencode: "OpenCode" };
+const perProvider = (o) => Object.entries(NAMES).map(([k, n]) => `${n} ${fmt(o[k] ?? 0)}`).join(" · ");
 const fmt = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n ?? 0));
 
 function resetText(iso) {
@@ -80,7 +82,7 @@ export function UsageWidget() {
       data && h(React.Fragment, null,
         h(Limits, { limits: data.limits }),
         data.tokens && h("div", { style: { fontSize: 12, opacity: 0.8 } },
-          `Token hôm nay — Claude ${fmt(data.tokens.today.claude)} · Codex ${fmt(data.tokens.today.codex)}`))));
+          `Token hôm nay — ${perProvider(data.tokens.today)}`))));
 }
 
 export function UsagePage() {
@@ -94,12 +96,13 @@ export function UsagePage() {
         t
           ? h(React.Fragment, null,
               h("div", { style: { fontSize: 13 } },
-                `${t.daily.length ? `Từ ${t.since}` : "30 ngày"}: Claude ${fmt(t.total.claude)} token · Codex ${fmt(t.total.codex)} token (gồm cả cache)`),
+                `Từ ${t.since}: ${perProvider(t.total)} token (gồm cả cache)`),
               h(DailyBars, { title: "Claude — token/ngày", daily: t.daily, field: "claude", color: "#d97757" }),
               h(DailyBars, { title: "Codex — token/ngày", daily: t.daily, field: "codex", color: "#10a37f" }),
+              h(DailyBars, { title: "OpenCode — token/ngày", daily: t.daily, field: "opencode", color: "#6366f1" }),
               h(DataTable, {
                 columns: [
-                  { key: "provider", header: "Gói", render: (v) => (v === "claude" ? "Claude" : "Codex") },
+                  { key: "provider", header: "Gói", render: (v) => NAMES[v] ?? v },
                   { key: "model", header: "Model" },
                   { key: "tokens", header: "Tổng token", render: fmt },
                   { key: "output", header: "Output", render: fmt },
@@ -107,7 +110,7 @@ export function UsagePage() {
                 rows: t.models,
                 emptyMessage: "Chưa có phiên nào trong 30 ngày",
               }),
-              h("div", { style: { fontSize: 11, opacity: 0.6 } }, "Số token quét từ log Claude Code (~/.claude) và Codex (~/.codex) trên máy này."))
+              h("div", { style: { fontSize: 11, opacity: 0.6 } }, "Số token quét từ log Claude Code (~/.claude), Codex (~/.codex) và OpenCode (opencode.db) trên máy này."))
           : null)));
 }
 
