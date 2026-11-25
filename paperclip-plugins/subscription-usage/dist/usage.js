@@ -38,6 +38,24 @@ export function parseCodexLog(text) {
   return out;
 }
 
+/** OpenCode (bảng session_message trong opencode.db): mỗi câu trả lời assistant mang tokens và model. */
+export function parseOpencodeRows(rows) {
+  const out = [];
+  for (const r of rows) {
+    let d;
+    try { d = JSON.parse(r.data); } catch { continue; }
+    const t = d.tokens;
+    if (!t) continue;
+    const tokens = (t.input ?? 0) + (t.output ?? 0) + (t.reasoning ?? 0) + (t.cache?.read ?? 0) + (t.cache?.write ?? 0);
+    const model = d.model?.id ? `${d.model.providerID ?? "?"}/${d.model.id}` : "unknown";
+    if (tokens) out.push({ provider: "opencode", ts: new Date(r.time_created).toISOString(), model, tokens, output: (t.output ?? 0) + (t.reasoning ?? 0) });
+  }
+  return out;
+}
+
+export const PROVIDERS = ["claude", "codex", "opencode"];
+const zero = () => Object.fromEntries(PROVIDERS.map((p) => [p, 0]));
+
 /** Gom các lượt dùng trong `days` ngày gần nhất, ngày tính theo múi giờ `timeZone` của người xem. */
 export function summarizeTokens(entries, { days = 30, now = new Date(), timeZone = "UTC" } = {}) {
   const dayOf = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
@@ -50,7 +68,7 @@ export function summarizeTokens(entries, { days = 30, now = new Date(), timeZone
     const day = dayOf.format(new Date(r.ts));
     if (day < since || (r.key && seen.has(r.key))) continue;
     if (r.key) seen.add(r.key);
-    const d = byDay.get(day) ?? { day, claude: 0, codex: 0 };
+    const d = byDay.get(day) ?? { day, ...zero() };
     d[r.provider] += r.tokens;
     byDay.set(day, d);
     const key = `${r.provider}:${r.model}`;
@@ -60,12 +78,12 @@ export function summarizeTokens(entries, { days = 30, now = new Date(), timeZone
     byModel.set(key, m);
   }
   const daily = [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
-  const today = byDay.get(todayKey) ?? { claude: 0, codex: 0 };
+  const today = byDay.get(todayKey) ?? zero();
   return {
     since,
     daily,
     models: [...byModel.values()].sort((a, b) => b.tokens - a.tokens),
-    today: { claude: today.claude, codex: today.codex },
-    total: { claude: daily.reduce((s, d) => s + d.claude, 0), codex: daily.reduce((s, d) => s + d.codex, 0) },
+    today: Object.fromEntries(PROVIDERS.map((p) => [p, today[p]])),
+    total: Object.fromEntries(PROVIDERS.map((p) => [p, daily.reduce((s, d) => s + d[p], 0)])),
   };
 }
