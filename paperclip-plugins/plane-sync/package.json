@@ -1,0 +1,14 @@
+{
+  "name": "qlda-plane-sync",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Đồng bộ hai chiều task giữa một project Paperclip và một project Plane.",
+  "paperclipPlugin": {
+    "manifest": "dist/manifest.js",
+    "worker": "dist/worker.js"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); }
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+    #open { position: absolute; inset: 0; overflow: hidden; background: #101411; font-family: "Be Vietnam Pro", sans-serif; color: #f2f4ef; }
+    #op-glow { position: absolute; left: 960px; top: 540px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(195,248,92,.10) 0%, rgba(195,248,92,0) 60%); opacity: 0; }
+    #op-line { position: absolute; left: 0; right: 0; top: 488px; text-align: center; font-size: 76px; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; }
+    #op-line .w { display: inline-block; opacity: 0; margin: 0 .12em; }
+    #op-caret { display: inline-block; width: 6px; height: 74px; margin-left: 10px; background: #c3f85c; vertical-align: -10px; opacity: 0; }
+    #op-hint { position: absolute; left: 0; right: 0; top: 404px; text-align: center; font-size: 28px; color: #8a938c; letter-spacing: .02em; opacity: 0; }
+    .op-chip { position: absolute; left: 960px; top: 640px; height: 92px; padding: 0 38px; border-radius: 46px; display: flex; align-items: center; gap: 18px;
+      font-size: 38px; font-weight: 700; white-space: nowrap; background: rgba(242,244,239,.05); border: 2px solid rgba(242,244,239,.18); opacity: 0; }
+    .op-chip i { width: 16px; height: 16px; border-radius: 50%; background: #c3f85c; display: block; }
+    #op-dot { position: absolute; left: 960px; top: 540px; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #c3f85c;
+      box-shadow: 0 0 40px 10px rgba(195,248,92,.45); opacity: 0; }
+    #op-ring { position: absolute; left: 960px; top: 540px; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid #c3f85c; opacity: 0; }
+  </style>
+  <div id="open" data-composition-id="open" data-width="1920" data-height="1080">
+    <div id="op-glow"></div>
+    <div id="op-hint">ý tưởng</div>
+    <div id="op-line"><span class="w">Làm</span><span class="w">một</span><span class="w">ứng</span><span class="w">dụng</span><span class="w">đếm</span><span class="w">calo</span><span class="w">cho</span><span class="w">người</span><span class="w">Việt.</span><span id="op-caret"></span></div>
+    <div class="op-chip" id="op-c1"><i></i><span data-var-text="chip1">Viết yêu cầu</span></div>
+    <div class="op-chip" id="op-c2"><i></i><span data-var-text="chip2">Thiết kế</span></div>
+    <div class="op-chip" id="op-c3"><i></i><span data-var-text="chip3">Viết code</span></div>
+    <div class="op-chip" id="op-c4"><i></i><span data-var-text="chip4">Kiểm thử</span></div>
+    <div class="op-chip" id="op-c5"><i></i><span data-var-text="chip5">Marketing</span></div>
+    <div id="op-ring"></div>
+    <div id="op-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out", M = "power3.inOut";
+      // caret blinks while waiting, then the sentence types in (VO line 1: 1.0–5.0 s)
+      tl.set("#op-caret", { opacity: 1 }, 1.05);
+      tl.fromTo("#op-hint", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6, ease: E }, 0.8);
+      tl.fromTo("#op-line .w", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .45, ease: E, stagger: 0.24 }, 1.05);
+      tl.fromTo("#op-glow", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 3, ease: "sine.out" }, 1.2);
+      [3.7, 4.3].forEach(t => tl.set("#op-caret", { opacity: 0 }, t).set("#op-caret", { opacity: 1 }, t + 0.25));
+      // sentence lifts away to make room for the jobs it needs (VO line 2: 5.4–10.1 s)
+      tl.to("#op-caret", { opacity: 0, duration: .2 }, 5.0);
+      tl.to("#op-hint", { opacity: 0, duration: .4 }, 5.0);
+      tl.to("#op-line", { y: -250, scale: .62, opacity: .55, duration: .9, ease: M }, 5.2);
+      const pos = [[-700, 40], [-350, -10], [0, -30], [350, -10], [700, 40]];
+      const at = [6.65, 7.5, 8.35, 8.95, 9.55];
+      pos.forEach(([x, y], i) => {
+        const id = "#op-c" + (i + 1);
+        tl.fromTo(id, { xPercent: -50, yPercent: -50, x: 0, y: 120, opacity: 0, scale: .85, filter: "blur(8px)" },
+          { x, y, opacity: 1, scale: 1, filter: "blur(0px)", duration: .7, ease: E }, at[i]);
+      });
+      // "Giờ, tất cả có thể nằm trong một công ty." (10.6–13.2 s): everything gathers into one point
+      tl.to("#op-line", { y: 0, scale: .1, opacity: 0, duration: 1.0, ease: M }, 11.2);
+      for (let i = 1; i <= 5; i++) tl.to("#op-c" + i, { x: 0, y: -100, scale: .12, opacity: 0, duration: 1.0, ease: M }, 11.1 + i * 0.04);
+      tl.fromTo("#op-dot", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.6)" }, 12.0);
+      tl.set("#op-ring", { opacity: .9, scale: 1 }, 12.15);
+      tl.to("#op-ring", { opacity: 0, scale: 9, duration: 1.4, ease: "power2.out" }, 12.16);
+      tl.to("#op-glow", { opacity: .6, scale: .5, duration: 1.2, ease: M }, 11.6);
+      tl.to("#op-dot", { scale: 1.25, duration: 1.1, ease: "sine.inOut" }, 13.2);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

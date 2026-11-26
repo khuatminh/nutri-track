@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-11-05T13:05:23.028Z",
+  "browser": "156.0.8078.4",
+  "viewports": [
+    "1366x1000",
+    "390x844"
+  ],
+  "checks": [
+    {
+      "name": "Bữa mẫu gồm 3 món, định lượng và 480 kcal",
+      "result": "PASS"
+    },
+    {
+      "name": "Xem lại rồi hủy không đổi dữ liệu",
+      "result": "PASS"
+    },
+    {
+      "name": "Xác nhận liên tiếp chỉ sao chép một lần, nguồn giữ nguyên",
+      "result": "PASS"
+    },
+    {
+      "name": "Bữa có sẵn cảnh báo thêm món và yêu cầu đồng ý",
+      "result": "PASS"
+    },
+    {
+      "name": "Đồng ý thêm giữ nguyên món cũ, số lượng và kcal chính xác",
+      "result": "PASS"
+    },
+    {
+      "name": "ESC đóng xem lại không thay đổi bữa đích",
+      "result": "PASS"
+    },
+    {
+      "name": "Chặn cùng ngày, nguồn trống và ngày không hợp lệ",
+      "result": "PASS"
+    },
+    {
+      "name": "Chọn nguồn khác và ngày đích tùy ý hoạt động",
+      "result": "PASS"
+    },
+    {
+      "name": "Reset khôi phục mẫu",
+      "result": "PASS"
+    },
+    {
+      "name": "390px không tràn ngang, modal và các nút hoạt động",
+      "result": "PASS"
+    },
+    {
+      "name": "Tải lại khôi phục mẫu và không có lỗi JavaScript",
+      "result": "PASS"
+    },
+    {
+      "name": "HTML tự chứa mở trực tiếp qua file URL",
+      "result": "PASS"
+    }
+  ],
+  "consoleErrors": []
+}

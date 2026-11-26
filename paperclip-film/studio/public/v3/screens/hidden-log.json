@@ -1,0 +1,159 @@
+{
+ "capturedAt": "2026-11-05T08:21:08.245Z",
+ "hiddenLog": {
+  "dashboard": [
+   "1 running, 17 paused, 0 errors",
+   "1 running, 17 paused, 0 errors"
+  ],
+  "agents": [
+   "Paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused"
+  ],
+  "org": [
+   "Paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused",
+   "paused"
+  ],
+  "issues": [],
+  "budgets": [
+   "Budget control plane",
+   "51  completed runs await accounting.",
+   "1  completed runs await accounting.",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "4  completed runs await accounting.",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "2  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "6  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "1  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "6  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "7  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "4  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "3  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "4  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "Paused",
+   "3  completed runs await accounting.",
+   "Heartbeats are paused for this scope until the budget block is resolve",
+   "4  completed runs await accounting.",
+   "14  completed runs await accounting."
+  ],
+  "costs": [],
+  "approvals-all": [],
+  "qld-1": [],
+  "qld-2": [
+   "CPO is paused."
+  ],
+  "qld-3": [
+   "CTO is paused."
+  ],
+  "qld-5": [],
+  "qld-10": [
+   "Business Analyst is paused."
+  ],
+  "qld-11": [
+   "UI/UX Designer is paused."
+  ],
+  "qld-12": [
+   "Project Manager is paused."
+  ],
+  "qld-20": [
+   "Tech Lead is paused."
+  ],
+  "qld-23": [
+   "QA Lead is paused."
+  ],
+  "qld-29": [],
+  "qld-32": [
+   "CPO is paused."
+  ],
+  "qld-39": [
+   "Tech Lead is paused."
+  ],
+  "qld-40": [
+   "Backend Dev 1 is paused."
+  ],
+  "qld-48": [],
+  "qld-50": [
+   "SEO & Growth is paused."
+  ],
+  "qld-52": [
+   "QA Lead is paused."
+  ],
+  "qld-53": [],
+  "qld-54": [
+   "Tech Lead is paused."
+  ],
+  "qld-55": [
+   "Tech Lead is paused."
+  ],
+  "qld-57": [],
+  "qld-59": [],
+  "issues-tall": []
+ }
+}

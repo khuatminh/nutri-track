@@ -1,0 +1,765 @@
+{
+  "retrievedAt": "2026-11-05T15:02:36+07:00",
+  "companyId": "d8dab672-c300-4eed-a4ec-04b1000b73d0",
+  "sources": {
+    "agents": "GET /api/companies/{companyId}/agents",
+    "issues": "GET /api/companies/{companyId}/issues",
+    "company": "GET /api/companies/{companyId}"
+  },
+  "company": {
+    "name": "QLDA Agent Co.",
+    "budgetMonthlyCents": 30000
+  },
+  "counts": {
+    "agents": 21,
+    "issues": 59,
+    "issueStatuses": {
+      "in_progress": 1,
+      "blocked": 4,
+      "done": 40,
+      "cancelled": 11,
+      "todo": 1,
+      "in_review": 2
+    },
+    "agentStatuses": {
+      "paused": 18,
+      "running": 1,
+      "idle": 2
+    },
+    "adapters": {
+      "claude_local": 6,
+      "opencode_local": 9,
+      "codex_local": 6
+    }
+  },
+  "agents": [
+    {
+      "id": "68a86a16-3629-4158-9638-a3b33f36d358",
+      "name": "UI/UX Designer",
+      "reportsTo": "9000b7d9-19ea-4402-b8a7-56745814b345",
+      "adapterType": "claude_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "0be6c579-0466-4847-b7ae-231383c04256",
+      "name": "Backend Dev 1",
+      "reportsTo": "748d169d-bc70-4c9b-90a9-51f0fab5aa03",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "00cfa4f2-788b-4a1c-8720-3ca984cdee99",
+      "name": "Video Scriptwriter",
+      "reportsTo": "8ee73550-abd8-435f-8f9a-0ebd7af5b180",
+      "adapterType": "codex_local",
+      "status": "running",
+      "budgetMonthlyCents": 1000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": false,
+          "maxConcurrentRuns": 20
+        }
+      }
+    },
+    {
+      "id": "7fe875af-890b-4442-b6a8-dae1b365f94c",
+      "name": "QA Lead",
+      "reportsTo": "68eeaf68-83d8-4e71-821f-d1b114a198fd",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "d4fb7d8d-7797-4413-a20b-8110dceda850",
+      "name": "Project Manager",
+      "reportsTo": "9000b7d9-19ea-4402-b8a7-56745814b345",
+      "adapterType": "codex_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "59ab1b28-ee07-4e8d-b6bf-df2b2f7ed448",
+      "name": "Automation Tester",
+      "reportsTo": "7fe875af-890b-4442-b6a8-dae1b365f94c",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "19255799-68c9-4867-80b2-fc3e8f175de8",
+      "name": "CTO",
+      "reportsTo": "68eeaf68-83d8-4e71-821f-d1b114a198fd",
+      "adapterType": "claude_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "4329ed6d-e51e-41ac-9d75-00392697fa95",
+      "name": "SEO & Growth",
+      "reportsTo": "8ee73550-abd8-435f-8f9a-0ebd7af5b180",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "646986fd-dfe0-4ec3-83c8-1b5fe36fb05a",
+      "name": "Video Producer",
+      "reportsTo": "8ee73550-abd8-435f-8f9a-0ebd7af5b180",
+      "adapterType": "claude_local",
+      "status": "idle",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": false,
+          "maxConcurrentRuns": 20
+        }
+      }
+    },
+    {
+      "id": "68eeaf68-83d8-4e71-821f-d1b114a198fd",
+      "name": "CEO",
+      "reportsTo": null,
+      "adapterType": "codex_local",
+      "status": "paused",
+      "budgetMonthlyCents": 3000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "4ebea17c-db5d-4ecf-bee3-c2dd0e54c647",
+      "name": "Frontend Dev 2",
+      "reportsTo": "748d169d-bc70-4c9b-90a9-51f0fab5aa03",
+      "adapterType": "claude_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "26b38f6f-c996-491a-aefc-b0ec3c994e83",
+      "name": "Tester (Manual/Exploratory)",
+      "reportsTo": "7fe875af-890b-4442-b6a8-dae1b365f94c",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "9000b7d9-19ea-4402-b8a7-56745814b345",
+      "name": "CPO",
+      "reportsTo": "68eeaf68-83d8-4e71-821f-d1b114a198fd",
+      "adapterType": "codex_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "109eb739-4862-443e-bdf9-8898c4ca4354",
+      "name": "Social Media",
+      "reportsTo": "8ee73550-abd8-435f-8f9a-0ebd7af5b180",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "b79ac778-b033-43bc-8f31-1baacefcb090",
+      "name": "DevOps Engineer",
+      "reportsTo": "19255799-68c9-4867-80b2-fc3e8f175de8",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "15816303-b1f5-4d79-b72a-138b6248ed40",
+      "name": "Content Writer",
+      "reportsTo": "8ee73550-abd8-435f-8f9a-0ebd7af5b180",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "8ee73550-abd8-435f-8f9a-0ebd7af5b180",
+      "name": "CMO",
+      "reportsTo": "68eeaf68-83d8-4e71-821f-d1b114a198fd",
+      "adapterType": "codex_local",
+      "status": "idle",
+      "budgetMonthlyCents": 1500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "8339fff0-6090-4fda-8eb9-6a98df58098e",
+      "name": "Business Analyst",
+      "reportsTo": "9000b7d9-19ea-4402-b8a7-56745814b345",
+      "adapterType": "codex_local",
+      "status": "paused",
+      "budgetMonthlyCents": 1500,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "748d169d-bc70-4c9b-90a9-51f0fab5aa03",
+      "name": "Tech Lead",
+      "reportsTo": "19255799-68c9-4867-80b2-fc3e8f175de8",
+      "adapterType": "claude_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "dc1d5793-0e6a-4904-9e56-414701888312",
+      "name": "Frontend Dev 1",
+      "reportsTo": "748d169d-bc70-4c9b-90a9-51f0fab5aa03",
+      "adapterType": "claude_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    },
+    {
+      "id": "94e60c3a-d287-401c-a203-c0ea56216e6c",
+      "name": "Backend Dev 2",
+      "reportsTo": "748d169d-bc70-4c9b-90a9-51f0fab5aa03",
+      "adapterType": "opencode_local",
+      "status": "paused",
+      "budgetMonthlyCents": 2000,
+      "runtimeConfig": {
+        "heartbeat": {
+          "enabled": true,
+          "intervalSec": 300,
+          "maxConcurrentRuns": 1
+        }
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "3a0a85e6-a53a-4a37-b120-3bef7c283b05",
+      "identifier": "QLD-1",
+      "title": "Xây dựng web quản lý dinh dưỡng cá nhân (NutriTrack) — phân công các phòng ban",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:55:50.143Z"
+    },
+    {
+      "id": "289dfbbe-bc0c-4c0a-8ee5-d3a2166fbfa9",
+      "identifier": "QLD-2",
+      "title": "[Product] NutriTrack — PRD, user stories & UI/UX design",
+      "status": "done",
+      "updatedAt": "2026-11-04T06:28:49.156Z"
+    },
+    {
+      "id": "2659c692-960c-4059-8723-c92c052eba05",
+      "identifier": "QLD-3",
+      "title": "[Engineering] NutriTrack — kiến trúc & xây dựng MVP (PR)",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:54:48.911Z"
+    },
+    {
+      "id": "b9b8d620-aea4-4d98-96cc-382093cb3a54",
+      "identifier": "QLD-4",
+      "title": "[MVP] Một lượt smoke bản tích hợp",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:46:53.456Z"
+    },
+    {
+      "id": "29e5e64a-6d3e-4d47-a9eb-ca37e7058947",
+      "identifier": "QLD-5",
+      "title": "[Marketing] NutriTrack — định vị, brand, copy landing & kế hoạch launch (nháp)",
+      "status": "done",
+      "updatedAt": "2026-11-04T04:55:12.275Z"
+    },
+    {
+      "id": "a7ed776e-3926-4400-9db1-02637dc54fd4",
+      "identifier": "QLD-6",
+      "title": "[Product] PRD + thiết kế UI/UX cho NutriTrack",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:47.982Z"
+    },
+    {
+      "id": "cd2bc733-2f1d-48af-9158-b175611fc00c",
+      "identifier": "QLD-7",
+      "title": "[Engineering] Kiến trúc & triển khai MVP NutriTrack",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:48.146Z"
+    },
+    {
+      "id": "44f8905c-c46d-4300-893f-0e200717a15f",
+      "identifier": "QLD-8",
+      "title": "[QA] Test plan & kiểm thử MVP NutriTrack",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:48.094Z"
+    },
+    {
+      "id": "ab04aae8-c94f-4708-82f4-397fb528ce51",
+      "identifier": "QLD-9",
+      "title": "[Marketing] Định vị, brand & nội dung ra mắt NutriTrack",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:48.057Z"
+    },
+    {
+      "id": "fa2cf0af-3a9b-4ff3-bb70-b3e5fe495762",
+      "identifier": "QLD-10",
+      "title": "[BA] NutriTrack — PRD, persona, user stories & AC",
+      "status": "done",
+      "updatedAt": "2026-11-04T04:58:14.360Z"
+    },
+    {
+      "id": "a09b2181-1391-423e-8981-4d5e6f46b1db",
+      "identifier": "QLD-11",
+      "title": "[Design] NutriTrack — Design system, wireframe & mockup hi-fi",
+      "status": "done",
+      "updatedAt": "2026-11-04T05:00:04.092Z"
+    },
+    {
+      "id": "4c3fc940-9d99-49cc-9d2d-03a51ea9d43d",
+      "identifier": "QLD-12",
+      "title": "[PM] NutriTrack — Backlog MoSCoW & milestone",
+      "status": "done",
+      "updatedAt": "2026-11-04T04:59:22.475Z"
+    },
+    {
+      "id": "a598e154-fc13-44ca-8e85-c2da0d24260d",
+      "identifier": "QLD-13",
+      "title": "[Product/BA] PRD bản nháp NutriTrack (persona, user stories, AC, MoSCoW)",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:47.944Z"
+    },
+    {
+      "id": "1de0ee57-b459-43d0-bd09-ff1e0650a553",
+      "identifier": "QLD-14",
+      "title": "[Product/BA] Đề xuất nguồn dữ liệu thực phẩm (ưu tiên món Việt) + license",
+      "status": "done",
+      "updatedAt": "2026-11-04T04:57:54.766Z"
+    },
+    {
+      "id": "7efb4f79-949a-495f-888f-a351714d6074",
+      "identifier": "QLD-15",
+      "title": "[Product/Design] Design system + wireframe NutriTrack (mobile + desktop)",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:47.902Z"
+    },
+    {
+      "id": "36db3732-8553-40cb-9233-68f715116fb4",
+      "identifier": "QLD-16",
+      "title": "[Product/Design] Mockup hi-fi NutriTrack (mobile + desktop, light/dark)",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T04:59:48.021Z"
+    },
+    {
+      "id": "c7b36fe5-c75b-4a3f-89b5-65d8d7b644c6",
+      "identifier": "QLD-17",
+      "title": "[Design] NutriTrack — Mockup Công thức tự tạo + đối chiếu US/AC",
+      "status": "done",
+      "updatedAt": "2026-11-04T11:48:41.181Z"
+    },
+    {
+      "id": "c5de79ac-9cfb-413c-b97e-e34959a912a8",
+      "identifier": "QLD-18",
+      "title": "[DevOps] NutriTrack — docker-compose, env, script dev:setup/verify",
+      "status": "done",
+      "updatedAt": "2026-11-04T11:52:11.515Z"
+    },
+    {
+      "id": "46619083-e80d-40c4-8e9d-a25e5f5bc61d",
+      "identifier": "QLD-19",
+      "title": "[Tech Lead] NutriTrack — hiện thực app MVP theo ADR-0001",
+      "status": "done",
+      "updatedAt": "2026-11-04T15:37:49.841Z"
+    },
+    {
+      "id": "0a61f735-08e8-4a49-90a1-fa7ceb101795",
+      "identifier": "QLD-20",
+      "title": "[Tech Lead] NutriTrack — seed ≥200 món Việt + test dữ liệu",
+      "status": "done",
+      "updatedAt": "2026-11-04T11:49:30.458Z"
+    },
+    {
+      "id": "447d3d2b-56b8-49e3-9b8d-74fcd5cda767",
+      "identifier": "QLD-21",
+      "title": "[Tester] NutriTrack — kiểm thử chức năng, UI và NFR",
+      "status": "done",
+      "updatedAt": "2026-11-04T16:48:53.697Z"
+    },
+    {
+      "id": "b222e34d-b5bc-434d-a318-3edc7b74aac2",
+      "identifier": "QLD-22",
+      "title": "[Automation Tester] NutriTrack — E2E đầy đủ và bằng chứng trên PR",
+      "status": "done",
+      "updatedAt": "2026-11-04T16:28:55.561Z"
+    },
+    {
+      "id": "a7a7e00e-5e3a-4810-8e14-e29bc98aa1f4",
+      "identifier": "QLD-23",
+      "title": "[Bug][High] NutriTrack: dashboard tràn ngang 360/393px và nhiều target <44px (NFR-01)",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:09.835Z"
+    },
+    {
+      "id": "38dbf224-1b0b-45d2-8b21-5989d64b65c2",
+      "identifier": "QLD-24",
+      "title": "[Bug][High] NutriTrack: thiếu sửa/xóa món tự tạo, sửa bữa/ngày, xóa cả bữa, sửa/xóa cân nặng",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:23.728Z"
+    },
+    {
+      "id": "ddc349c4-0534-4be8-8df4-30dffe0ca7fe",
+      "identifier": "QLD-25",
+      "title": "[Bug][High] NutriTrack: onboarding 4 bước sai AC và người <18 vẫn được đề xuất mục tiêu giảm cân",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:23.959Z"
+    },
+    {
+      "id": "8c697358-13ee-4dd5-a702-afce3a33f565",
+      "identifier": "QLD-26",
+      "title": "[Bug][Medium] NutriTrack: ngưỡng cảnh báo macro 10% thay vì 5%, thiếu gợi ý cân bằng carb và xác nhận khi sửa hồ sơ đang Tùy chỉnh",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:24.269Z"
+    },
+    {
+      "id": "04b01f62-7d13-4195-ba97-e3fdfbfb7914",
+      "identifier": "QLD-27",
+      "title": "[Bug][Medium] NutriTrack: tìm món không focus/prefill, thiếu 3 vi chất ở chi tiết món, notification không mở màn hình hành động, axe label mismatch",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:24.719Z"
+    },
+    {
+      "id": "3e27ced9-7107-4dcd-b5f3-7c238a3f36a6",
+      "identifier": "QLD-28",
+      "title": "[Bug][High] NutriTrack: offline khi lưu làm treo app, mất input và không có Retry (NFR-09)",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:24.933Z"
+    },
+    {
+      "id": "e0831ece-e31c-41e0-bcb4-e167b65b937d",
+      "identifier": "QLD-29",
+      "title": "[QA → CEO] NutriTrack No-Go — cần điều phối fix, CI và khoảng trống kiểm chứng",
+      "status": "done",
+      "updatedAt": "2026-11-04T16:49:21.710Z"
+    },
+    {
+      "id": "2b3ca001-4a39-4592-b550-48b4aea16dd5",
+      "identifier": "QLD-30",
+      "title": "[CEO → CTO] NutriTrack: sửa 6 bug QA (QLD-23..28) + NFR-05/NFR-07, bàn giao SHA/PR để retest",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T17:58:20.948Z"
+    },
+    {
+      "id": "ab1bcb6a-d910-424e-a832-83971296b36c",
+      "identifier": "QLD-31",
+      "title": "[MVP] Chốt cấu hình CI đã có",
+      "status": "done",
+      "updatedAt": "2026-11-04T17:58:15.736Z"
+    },
+    {
+      "id": "b614a72a-2295-4ed6-86b9-304ae90b86a8",
+      "identifier": "QLD-32",
+      "title": "[CEO → CPO] NutriTrack: phương án seed 289 vs PRD 300 món/700 nguyên liệu, phạm vi P1, quy tắc <18",
+      "status": "done",
+      "updatedAt": "2026-11-04T16:50:22.832Z"
+    },
+    {
+      "id": "6e08b8ad-82bc-4fd9-ad29-3e905e542f5e",
+      "identifier": "QLD-33",
+      "title": "[CEO → QA Lead] NutriTrack: bằng chứng cross-browser, screen reader, usability 5 người, clock/concurrency, HTTPS/TTI",
+      "status": "done",
+      "updatedAt": "2026-11-04T17:20:19.275Z"
+    },
+    {
+      "id": "7e195ad6-9ae9-4ebb-a481-d053af7a6a6d",
+      "identifier": "QLD-34",
+      "title": "[Automation Tester] NutriTrack — Firefox/Edge và clock/concurrency có bằng chứng",
+      "status": "done",
+      "updatedAt": "2026-11-04T17:03:32.952Z"
+    },
+    {
+      "id": "d718ffa9-004c-4544-9430-90f91f424bde",
+      "identifier": "QLD-35",
+      "title": "[Tester] NutriTrack — Safari/iOS, screen reader và usability 5 người",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T17:19:42.957Z"
+    },
+    {
+      "id": "02f1f214-367a-4454-9fc5-929f4c0f9142",
+      "identifier": "QLD-36",
+      "title": "[Automation Tester] NutriTrack — kiểm chứng HTTPS/backup và TTI/dashboard khi QLD-31 sẵn sàng",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T17:20:19.150Z"
+    },
+    {
+      "id": "6ae80c52-8e1d-4ef3-92a9-7614aa67aef1",
+      "identifier": "QLD-37",
+      "title": "NutriTrack: thêm header Content-Security-Policy (NFR-07)",
+      "status": "done",
+      "updatedAt": "2026-11-04T17:14:44.888Z"
+    },
+    {
+      "id": "c7603e90-5485-4f64-8af0-3b64d86cd0c3",
+      "identifier": "QLD-38",
+      "title": "[DevOps] Review độc lập PR #3: staging HTTPS + backup/restore",
+      "status": "done",
+      "updatedAt": "2026-11-04T17:26:29.985Z"
+    },
+    {
+      "id": "3e24e36d-2458-42c4-afb2-b6a6d01f4fe4",
+      "identifier": "QLD-39",
+      "title": "[MVP] Tech Lead tích hợp và bàn giao một bản dùng thử",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:46:00.441Z"
+    },
+    {
+      "id": "b25e5dec-3c4e-401d-a8c3-875f5926c2c3",
+      "identifier": "QLD-40",
+      "title": "[MVP] Chặn mục tiêu giảm cân cho người dưới 18",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:01:56.143Z"
+    },
+    {
+      "id": "e69de539-ac8b-48c4-bf63-74e729a85168",
+      "identifier": "QLD-41",
+      "title": "[MVP] Hoàn tất server sửa/xóa dữ liệu thiết yếu",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:01:03.230Z"
+    },
+    {
+      "id": "5c99f321-222a-4470-a80f-c7cd0fdb8f1f",
+      "identifier": "QLD-42",
+      "title": "[MVP] Tích hợp bản sửa macro đã hoàn thành",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:02:18.226Z"
+    },
+    {
+      "id": "6d90e72c-f77e-424f-ae67-83240cec5cb1",
+      "identifier": "QLD-43",
+      "title": "[MVP] Tích hợp bản sửa tràn ngang mobile",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:33:32.409Z"
+    },
+    {
+      "id": "21b2862b-783c-4da1-bf75-ef54fb7b7d80",
+      "identifier": "QLD-44",
+      "title": "[MVP] Tích hợp các sửa UI đã hoàn thành",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:03:08.174Z"
+    },
+    {
+      "id": "97ef0ca3-3dff-4421-aae0-9b2109dc67ec",
+      "identifier": "QLD-45",
+      "title": "[MVP] Hoàn tất offline không crash, giữ input, thử lại",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:36:45.716Z"
+    },
+    {
+      "id": "25e6e3f5-9916-4f2c-996c-7b643eeda0c9",
+      "identifier": "QLD-46",
+      "title": "[MVP] UI chặn giảm cân dưới 18 tuổi",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:41:14.991Z"
+    },
+    {
+      "id": "7e69e43f-f5a9-433f-a4c8-f54925b9567e",
+      "identifier": "QLD-47",
+      "title": "[MVP] UI sửa/xóa dữ liệu thiết yếu",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:39:22.410Z"
+    },
+    {
+      "id": "44474ff9-e177-4d9e-abfb-523f15ea5a24",
+      "identifier": "QLD-48",
+      "title": "Thu hẹp NutriTrack về MVP: chỉ làm task thực sự cần, giảm test",
+      "status": "done",
+      "updatedAt": "2026-11-04T17:56:47.121Z"
+    },
+    {
+      "id": "895d83bc-b38b-41f9-aa12-c74b13aec686",
+      "identifier": "QLD-49",
+      "title": "[MVP] Đẩy fix E2E rồi review/merge PR #6 (QLD-45)",
+      "status": "done",
+      "updatedAt": "2026-11-04T18:32:39.056Z"
+    },
+    {
+      "id": "5318c9dd-043d-4f80-9218-0d9659da3337",
+      "identifier": "QLD-50",
+      "title": "[SEO] NutriTrack — P0 kỹ thuật on-page (robots/sitemap/metadataBase/noindex) + spec route /calo/[slug]",
+      "status": "in_review",
+      "updatedAt": "2026-11-04T18:59:50.614Z"
+    },
+    {
+      "id": "b0e126d1-181c-46ac-bf77-7a0d6f72864d",
+      "identifier": "QLD-51",
+      "title": "Deploy NutriTrack lên VPS qua SSH (staging/production) kèm CI, runbook và rollback",
+      "status": "cancelled",
+      "updatedAt": "2026-11-04T19:08:38.393Z"
+    },
+    {
+      "id": "35c53053-d30e-4972-9651-6a4aedf2aacf",
+      "identifier": "QLD-52",
+      "title": "[QA] Đóng QLD-23..28 sau smoke MVP tại 9c59002",
+      "status": "done",
+      "updatedAt": "2026-11-04T19:09:59.312Z"
+    },
+    {
+      "id": "e6f2782f-478d-420a-8e4b-ccac46e63803",
+      "identifier": "QLD-53",
+      "title": "[Board] Deploy NutriTrack MVP lên VPS Oracle",
+      "status": "in_review",
+      "updatedAt": "2026-11-04T19:22:14.110Z"
+    },
+    {
+      "id": "370ba955-730b-4e82-82bb-0dd150daad8d",
+      "identifier": "QLD-54",
+      "title": "[Backend → Deploy] Cảnh báo: image deploy QLD-53 build amd64 trong khi VPS Oracle là ARM64",
+      "status": "blocked",
+      "updatedAt": "2026-11-04T19:24:45.512Z"
+    },
+    {
+      "id": "f5bb9882-c06d-45d1-adaf-75666a8a5da9",
+      "identifier": "QLD-55",
+      "title": "[SEO] Tích hợp patch P0 QLD-50 vào commit deploy trước khi lên VPS",
+      "status": "blocked",
+      "updatedAt": "2026-11-04T19:24:21.992Z"
+    },
+    {
+      "id": "447eb5ae-76d4-4283-ae4b-cfd9d4ed44be",
+      "identifier": "QLD-56",
+      "title": "Video v3: làm lại phim giới thiệu Paperclip theo bản v2",
+      "status": "todo",
+      "updatedAt": "2026-11-05T08:01:27.268Z"
+    },
+    {
+      "id": "596506d1-8222-4ffb-a012-916932ae20bb",
+      "identifier": "QLD-57",
+      "title": "Video v3 · Kịch bản và lời dẫn",
+      "status": "in_progress",
+      "updatedAt": "2026-11-05T08:02:03.592Z"
+    },
+    {
+      "id": "e5c08fee-c188-4645-8759-e7c8552cf5d0",
+      "identifier": "QLD-58",
+      "title": "Video v3 · CMO duyệt kịch bản (và xem bản nháp)",
+      "status": "blocked",
+      "updatedAt": "2026-11-05T08:01:21.165Z"
+    },
+    {
+      "id": "41d681ef-cd59-45fc-87cd-6538a7be4ef6",
+      "identifier": "QLD-59",
+      "title": "Video v3 · Dựng, lồng tiếng ElevenLabs và render",
+      "status": "blocked",
+      "updatedAt": "2026-11-05T08:01:21.194Z"
+    }
+  ]
+}

@@ -1,0 +1,676 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 3.25,
+        "selector": "#op-glow",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 286.32,
+          "top": -133.68,
+          "right": 1633.68,
+          "bottom": 1213.68,
+          "width": 1347.36,
+          "height": 1347.36
+        },
+        "containerSelector": "#open > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "top": 133.68,
+          "bottom": 133.68
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/open.html",
+        "bbox": {
+          "x": 286.32,
+          "y": -133.68,
+          "width": 1347.36,
+          "height": 1347.36
+        },
+        "firstSeen": 3.25,
+        "lastSeen": 9.75,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.25,
+          9.75
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 11.765,
+        "selector": "#op-c1 > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 775.35,
+          "top": 563.13,
+          "right": 848.96,
+          "bottom": 578.13,
+          "width": 73.61,
+          "height": 15
+        },
+        "containerSelector": "#op-c2 > span:nth-of-type(1)",
+        "text": "Viết yêu cầu",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {
+          "data-var-text": "chip1"
+        },
+        "sourceFile": "compositions/open.html",
+        "bbox": {
+          "x": 775.35,
+          "y": 563.13,
+          "width": 73.61,
+          "height": 15
+        },
+        "firstSeen": 11.765,
+        "lastSeen": 11.765,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.765
+        ]
+      }
+    ],
+    "duration": 58.5,
+    "samples": [
+      3.25,
+      9.75,
+      16.25,
+      22.75,
+      29.25,
+      35.75,
+      42.25,
+      48.75,
+      55.25
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "CE",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(6) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 420.60009765625,
+          "y": 119.5,
+          "width": 52.199951171875,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "CT",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(11) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 399.35003662109375,
+          "width": 52.20001220703125,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "TL",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(12) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 503.75,
+          "width": 52.20001220703125,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "BD",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(13) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 608.1500244140625,
+          "width": 52.20001220703125,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "BD",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(14) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 712.550048828125,
+          "width": 52.20001220703125,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "FD",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(15) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 816.9500122070312,
+          "width": 52.20001220703125,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "FD",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(16) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 921.3499755859375,
+          "width": 52.20001220703125,
+          "height": 52.2000732421875
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "DE",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(17) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 116.10003662109375,
+          "y": 1025.75,
+          "width": 52.20001220703125,
+          "height": 52.2000732421875
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "QL",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(18) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 710.60009765625,
+          "y": 399.35003662109375,
+          "width": 52.199951171875,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "TE",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(19) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 710.60009765625,
+          "y": 503.75,
+          "width": 52.199951171875,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 4.5:1.",
+        "text": "AT",
+        "fg": "rgb(16,20,17)",
+        "bg": "rgb(58,64,59)",
+        "ratio": 1.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(168,169,168)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(20) > b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 710.60009765625,
+          "y": 608.1500244140625,
+          "width": 52.199951171875,
+          "height": 52.20001220703125
+        },
+        "time": 29.25,
+        "times": [
+          29.25
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      3.25,
+      16.25,
+      29.25,
+      42.25,
+      55.25
+    ],
+    "checked": 47,
+    "passed": 36
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 59 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 19 text elements stay under it for 0.5 s or more, the smallest \"CE\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CE",
+        "selector": "#tm-ceo > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/team.html",
+        "bbox": {
+          "x": 717.55,
+          "y": 629.9,
+          "width": 35.77,
+          "height": 31.85
+        },
+        "time": 18.5,
+        "times": [
+          18.5,
+          23.625,
+          23.75,
+          23.875,
+          24,
+          24.125,
+          24.25,
+          24.375,
+          26.625,
+          26.75,
+          26.875,
+          30.375,
+          30.5,
+          30.75,
+          30.875,
+          35,
+          35,
+          35,
+          35
+        ],
+        "fontPx": 15,
+        "floorPx": 28,
+        "seconds": 12.125,
+        "elements": [
+          {
+            "selector": "#tm-ceo > b:nth-of-type(1)",
+            "text": "CE",
+            "fontPx": 15,
+            "time": 18.5,
+            "seconds": 12.125
+          },
+          {
+            "selector": "#tm-kt1 > b:nth-of-type(1)",
+            "text": "CT",
+            "fontPx": 15,
+            "time": 23.625,
+            "seconds": 6.875
+          },
+          {
+            "selector": "#tm-kt2 > b:nth-of-type(1)",
+            "text": "TL",
+            "fontPx": 15,
+            "time": 23.75,
+            "seconds": 6.75
+          },
+          {
+            "selector": "#tm-kt3 > b:nth-of-type(1)",
+            "text": "BD",
+            "fontPx": 15,
+            "time": 23.875,
+            "seconds": 6.625
+          },
+          {
+            "selector": "#tm-kt4 > b:nth-of-type(1)",
+            "text": "BD",
+            "fontPx": 15,
+            "time": 24,
+            "seconds": 6.5
+          },
+          {
+            "selector": "#tm-kt5 > b:nth-of-type(1)",
+            "text": "FD",
+            "fontPx": 15,
+            "time": 24.125,
+            "seconds": 6.375
+          },
+          {
+            "selector": "#tm-kt6 > b:nth-of-type(1)",
+            "text": "FD",
+            "fontPx": 15,
+            "time": 24.25,
+            "seconds": 6.25
+          },
+          {
+            "selector": "#tm-kt7 > b:nth-of-type(1)",
+            "text": "DE",
+            "fontPx": 15,
+            "time": 24.375,
+            "seconds": 6.125
+          },
+          {
+            "selector": "#tm-qa1 > b:nth-of-type(1)",
+            "text": "QL",
+            "fontPx": 15,
+            "time": 26.625,
+            "seconds": 14.375
+          },
+          {
+            "selector": "#tm-qa2 > b:nth-of-type(1)",
+            "text": "TE",
+            "fontPx": 15,
+            "time": 26.75,
+            "seconds": 14.25
+          },
+          {
+            "selector": "#tm-qa3 > b:nth-of-type(1)",
+            "text": "AT",
+            "fontPx": 15,
+            "time": 26.875,
+            "seconds": 14.125
+          },
+          {
+            "selector": "#tm-mk1 > b:nth-of-type(1)",
+            "text": "CM",
+            "fontPx": 15,
+            "time": 30.375,
+            "seconds": 10.625
+          },
+          {
+            "selector": "#tm-mk2 > b:nth-of-type(1)",
+            "text": "SG",
+            "fontPx": 15,
+            "time": 30.5,
+            "seconds": 10.5
+          },
+          {
+            "selector": "#tm-mk3 > b:nth-of-type(1)",
+            "text": "CW",
+            "fontPx": 15,
+            "time": 30.75,
+            "seconds": 10.25
+          },
+          {
+            "selector": "#tm-mk4 > b:nth-of-type(1)",
+            "text": "SM",
+            "fontPx": 15,
+            "time": 30.875,
+            "seconds": 10.125
+          },
+          {
+            "selector": "#tm-sp1 > b:nth-of-type(1)",
+            "text": "CP",
+            "fontPx": 15,
+            "time": 35,
+            "seconds": 6
+          },
+          {
+            "selector": "#tm-sp2 > b:nth-of-type(1)",
+            "text": "BA",
+            "fontPx": 15,
+            "time": 35,
+            "seconds": 6
+          },
+          {
+            "selector": "#tm-sp3 > b:nth-of-type(1)",
+            "text": "UU",
+            "fontPx": 15,
+            "time": 35,
+            "seconds": 6
+          },
+          {
+            "selector": "#tm-sp4 > b:nth-of-type(1)",
+            "text": "PM",
+            "fontPx": 15,
+            "time": 35,
+            "seconds": 6
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 468
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

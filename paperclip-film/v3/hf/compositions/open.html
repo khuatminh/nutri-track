@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); }
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+    #open { position: absolute; inset: 0; overflow: hidden; background: #101411; font-family: "Be Vietnam Pro", sans-serif; color: #f2f4ef; }
+    #op-glow { position: absolute; left: 960px; top: 540px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(195,248,92,.10) 0%, rgba(195,248,92,0) 60%); opacity: 0; }
+    #op-line { position: absolute; left: 0; right: 0; top: 488px; text-align: center; font-size: 70px; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; }
+    #op-line .w { display: inline-block; opacity: 0; margin: 0 .12em; }
+    #op-caret { display: inline-block; width: 6px; height: 74px; margin-left: 10px; background: #c3f85c; vertical-align: -10px; opacity: 0; }
+    #op-hint { position: absolute; left: 0; right: 0; top: 404px; text-align: center; font-size: 28px; color: #8a938c; letter-spacing: .02em; opacity: 0; }
+    .op-chip { position: absolute; left: 960px; top: 640px; height: 92px; padding: 0 38px; border-radius: 46px; display: flex; align-items: center; gap: 18px;
+      font-size: 38px; font-weight: 700; white-space: nowrap; background: rgba(242,244,239,.05); border: 2px solid rgba(242,244,239,.18); opacity: 0; }
+    .op-chip i { width: 16px; height: 16px; border-radius: 50%; background: #c3f85c; display: block; }
+    #op-dot { position: absolute; left: 960px; top: 540px; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: #c3f85c;
+      box-shadow: 0 0 40px 10px rgba(195,248,92,.45); opacity: 0; }
+    #op-ring { position: absolute; left: 960px; top: 540px; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 2px solid #c3f85c; opacity: 0; }
+  </style>
+  <div id="open" data-composition-id="open" data-width="1920" data-height="1080">
+    <div id="op-glow"></div>
+    <div id="op-hint">dự án QLDA · chạy trên Paperclip</div>
+    <div id="op-line"><span class="w">Một</span><span class="w">công</span><span class="w">ty</span><span class="w">phần</span><span class="w">mềm,</span><span class="w">nhân</span><span class="w">viên</span><span class="w">là</span><span class="w">agent</span><span class="w">AI.</span><span id="op-caret"></span></div>
+    <div class="op-chip" id="op-c1"><i></i><span data-var-text="chip1">PRD</span></div>
+    <div class="op-chip" id="op-c2"><i></i><span data-var-text="chip2">Thiết kế</span></div>
+    <div class="op-chip" id="op-c3"><i></i><span data-var-text="chip3">Code</span></div>
+    <div class="op-chip" id="op-c4"><i></i><span data-var-text="chip4">Kiểm thử</span></div>
+    <div class="op-chip" id="op-c5"><i></i><span data-var-text="chip5">Marketing</span></div>
+    <div id="op-ring"></div>
+    <div id="op-dot"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out", M = "power3.inOut";
+      // "Dự án này là một công ty phần mềm, nhân viên toàn là agent AI." 1.0–4.56: the line types in
+      tl.set("#op-caret", { opacity: 1 }, 0.7);
+      tl.fromTo("#op-hint", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6, ease: E }, 0.6);
+      tl.fromTo("#op-line .w", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .4, ease: E, stagger: 0.27 }, 0.8);
+      tl.fromTo("#op-glow", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: 3, ease: "sine.out" }, 1.0);
+      // "Có đủ yêu cầu, thiết kế, code, kiểm thử và marketing." 4.93–8.27: the line lifts away and breaks into the jobs
+      tl.to("#op-caret", { opacity: 0, duration: .2 }, 4.4);
+      tl.to("#op-hint", { opacity: 0, duration: .4 }, 4.5);
+      tl.to("#op-line", { y: -250, scale: .62, opacity: .55, duration: .9, ease: M }, 4.6);
+      const pos = [[-700, 40], [-350, -10], [0, -30], [350, -10], [700, 40]];
+      const at = [5.17, 5.79, 6.62, 7.02, 7.71]; // yêu cầu, thiết kế, code, kiểm thử, marketing (alignment 19/11)
+      pos.forEach(([x, y], i) => {
+        tl.fromTo("#op-c" + (i + 1), { xPercent: -50, yPercent: -50, x: 0, y: 120, opacity: 0, scale: .85, filter: "blur(8px)" },
+          { x, y, opacity: 1, scale: 1, filter: "blur(0px)", duration: .6, ease: E }, at[i]);
+      });
+      // "Tất cả chạy trên một nền tảng." 8.64–10.31: everything turns toward one point of light
+      tl.to("#op-line", { y: 0, scale: .1, opacity: 0, duration: 1.1, ease: M }, 8.8);
+      for (let i = 1; i <= 5; i++) tl.to("#op-c" + i, { x: 0, y: -100, scale: .12, rotation: 90, opacity: 0, duration: 1.1, ease: M }, 8.75 + i * 0.05);
+      tl.fromTo("#op-dot", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .5, ease: E }, 9.75);
+      tl.set("#op-ring", { opacity: .9, scale: 1 }, 9.9);
+      tl.to("#op-ring", { opacity: 0, scale: 9, duration: 1.4, ease: "power2.out" }, 9.91);
+      tl.to("#op-glow", { opacity: .6, scale: .5, duration: 1.2, ease: M }, 9.3);
+      tl.to("#op-dot", { scale: 1.25, duration: 2.6, ease: "sine.inOut" }, 11.1);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

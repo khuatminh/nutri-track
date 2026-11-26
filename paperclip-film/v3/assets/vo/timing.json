@@ -1,0 +1,328 @@
+{
+ "total": 141.356,
+ "voice": "pGapy9MNHCukzJtjavF0",
+ "model": "eleven_v4",
+ "tempo": 1.1,
+ "acts": [
+  {
+   "file": "00-mo",
+   "start": 0.0,
+   "vo": 1.0,
+   "end": 11.236,
+   "dur": 9.242,
+   "sentences": [
+    {
+     "text": "Dự án này là một công ty phần mềm, nhân viên toàn là agent AI.",
+     "t0": 0.0,
+     "t1": 3.564
+    },
+    {
+     "text": "Có đủ yêu cầu, thiết kế, code, kiểm thử và marketing.",
+     "t0": 3.927,
+     "t1": 7.273
+    },
+    {
+     "text": "Tất cả chạy trên một nền tảng.",
+     "t0": 7.636,
+     "t1": 9.309
+    }
+   ]
+  },
+  {
+   "file": "01-paperclip",
+   "start": 11.236,
+   "vo": 11.736,
+   "end": 21.952,
+   "dur": 9.094,
+   "sentences": [
+    {
+     "text": "Đây là Paperclip.",
+     "t0": 0.0,
+     "t1": 1.236
+    },
+    {
+     "text": "Nơi bạn dựng cả công ty với nhân viên là agent AI.",
+     "t0": 1.527,
+     "t1": 4.436
+    },
+    {
+     "text": "Có phòng ban, ngân sách, lịch làm việc.",
+     "t0": 4.8,
+     "t1": 7.018
+    },
+    {
+     "text": "Còn bạn ngồi ghế hội đồng quản trị.",
+     "t0": 7.2,
+     "t1": 9.164
+    }
+   ]
+  },
+  {
+   "file": "02-doi-ngu",
+   "start": 21.952,
+   "vo": 22.452,
+   "end": 46.599,
+   "dur": 23.497,
+   "sentences": [
+    {
+     "text": "Hai mươi mốt agent.",
+     "t0": 0.0,
+     "t1": 1.018
+    },
+    {
+     "text": "Năm khối.",
+     "t0": 1.382,
+     "t1": 2.109
+    },
+    {
+     "text": "CEO nhận mục tiêu, chia cho từng trưởng phòng.",
+     "t0": 2.327,
+     "t1": 5.091
+    },
+    {
+     "text": "Phòng Sản phẩm viết yêu cầu, thiết kế từng màn hình.",
+     "t0": 5.455,
+     "t1": 7.964
+    },
+    {
+     "text": "Phòng Kỹ thuật viết code, review.",
+     "t0": 8.145,
+     "t1": 9.891
+    },
+    {
+     "text": "QA kiểm thử và có quyền chặn phát hành.",
+     "t0": 10.182,
+     "t1": 12.545
+    },
+    {
+     "text": "Marketing chuẩn bị ra mắt, chờ bạn duyệt.",
+     "t0": 12.727,
+     "t1": 14.836
+    },
+    {
+     "text": "Video Scriptwriter viết, Video Producer dựng chính phim này.",
+     "t0": 15.127,
+     "t1": 19.055
+    },
+    {
+     "text": "Mỗi vị trí dùng model phù hợp, qua Codex, Claude và OpenCode.",
+     "t0": 19.273,
+     "t1": 23.564
+    }
+   ]
+  },
+  {
+   "file": "03-heartbeat",
+   "start": 46.599,
+   "vo": 47.099,
+   "end": 55.707,
+   "dur": 7.857,
+   "sentences": [
+    {
+     "text": "Agent có lịch năm phút nhận việc, làm tiếp, ghi kết quả.",
+     "t0": 0.0,
+     "t1": 3.127
+    },
+    {
+     "text": "Mỗi lượt có chi phí, mỗi agent có hạn mức.",
+     "t0": 3.491,
+     "t1": 6.145
+    },
+    {
+     "text": "Tuyển thêm phải được bạn duyệt.",
+     "t0": 6.327,
+     "t1": 7.927
+    }
+   ]
+  },
+  {
+   "file": "04-nutritrack",
+   "start": 55.707,
+   "vo": 56.207,
+   "end": 72.853,
+   "dur": 15.5,
+   "sentences": [
+    {
+     "text": "NutriTrack, ứng dụng đếm calo cho người Việt, bắt đầu từ QLD-1.",
+     "t0": 0.0,
+     "t1": 4.145
+    },
+    {
+     "text": "CEO chia việc cho từng phòng.",
+     "t0": 4.727,
+     "t1": 6.4
+    },
+    {
+     "text": "Các trưởng phòng chia tiếp cho đội của mình.",
+     "t0": 6.691,
+     "t1": 8.691
+    },
+    {
+     "text": "PRD có ba chân dung, hai mươi sáu user story.",
+     "t0": 8.945,
+     "t1": 12.255
+    },
+    {
+     "text": "Có design system, mockup, hơn hai trăm món Việt.",
+     "t0": 12.436,
+     "t1": 15.564
+    }
+   ]
+  },
+  {
+   "file": "05-no-go",
+   "start": 72.853,
+   "vo": 73.353,
+   "end": 85.176,
+   "dur": 11.059,
+   "sentences": [
+    {
+     "text": "QA phát hiện sáu lỗi.",
+     "t0": 0.0,
+     "t1": 1.6
+    },
+    {
+     "text": "Kết luận: No-Go.",
+     "t0": 1.818,
+     "t1": 3.055
+    },
+    {
+     "text": "CEO điều phối sửa lỗi, thu gọn phạm vi về đúng bản MVP.",
+     "t0": 3.491,
+     "t1": 7.673
+    },
+    {
+     "text": "QA kiểm lại; phần hoãn được ghi rõ trước khi đóng.",
+     "t0": 7.927,
+     "t1": 11.127
+    }
+   ]
+  },
+  {
+   "file": "06-3d",
+   "start": 85.176,
+   "vo": 85.676,
+   "end": 98.036,
+   "dur": 11.351,
+   "sentences": [
+    {
+     "text": "Cả công ty, trong một văn phòng 3D.",
+     "t0": 0.0,
+     "t1": 2.109
+    },
+    {
+     "text": "Dữ liệu từ Paperclip.",
+     "t0": 2.545,
+     "t1": 3.927
+    },
+    {
+     "text": "Agent làm ở bàn, rảnh ra cà phê.",
+     "t0": 4.364,
+     "t1": 6.473
+    },
+    {
+     "text": "Sáng tối theo giờ thật.",
+     "t0": 6.909,
+     "t1": 8.145
+    },
+    {
+     "text": "Kéo task để giao việc.",
+     "t0": 8.364,
+     "t1": 9.673
+    },
+    {
+     "text": "Phát lại để xem lịch sử.",
+     "t0": 9.964,
+     "t1": 11.418
+    }
+   ]
+  },
+  {
+   "file": "07-telegram",
+   "start": 98.036,
+   "vo": 98.536,
+   "end": 109.287,
+   "dur": 9.609,
+   "sentences": [
+    {
+     "text": "Khi bạn rời máy tính, công ty vẫn liên lạc được với bạn.",
+     "t0": 0.0,
+     "t1": 2.764
+    },
+    {
+     "text": "Telegram báo task bị chặn, agent lỗi, việc chờ duyệt.",
+     "t0": 3.2,
+     "t1": 6.945
+    },
+    {
+     "text": "Link dẫn tới trang duyệt khi bạn truy cập được máy chủ.",
+     "t0": 7.2,
+     "t1": 9.673
+    }
+   ]
+  },
+  {
+   "file": "08-sync",
+   "start": 109.287,
+   "vo": 109.787,
+   "end": 123.754,
+   "dur": 12.959,
+   "sentences": [
+    {
+     "text": "Việc cũng không bị khoá trong Paperclip.",
+     "t0": 0.0,
+     "t1": 1.964
+    },
+    {
+     "text": "Một plugin đồng bộ hai chiều với Plane và Jira: tiêu đề, trạng thái, độ ưu tiên, bình luận.",
+     "t0": 2.327,
+     "t1": 7.782
+    },
+    {
+     "text": "Gắn nhãn agent:ceo trên Jira hay Plane, task tự đến đúng agent.",
+     "t0": 8.145,
+     "t1": 13.018
+    }
+   ]
+  },
+  {
+   "file": "09-ket",
+   "start": 123.754,
+   "vo": 124.254,
+   "end": 141.356,
+   "dur": 13.602,
+   "sentences": [
+    {
+     "text": "Năm mươi chín task.",
+     "t0": 0.0,
+     "t1": 1.091
+    },
+    {
+     "text": "Bốn mươi hoàn thành.",
+     "t0": 1.382,
+     "t1": 2.655
+    },
+    {
+     "text": "Từ PRD, thiết kế, code, kiểm thử đến nội dung, SEO.",
+     "t0": 2.909,
+     "t1": 7.927
+    },
+    {
+     "text": "NutriTrack đang trên đường lên server.",
+     "t0": 8.291,
+     "t1": 10.036
+    },
+    {
+     "text": "Paperclip.",
+     "t0": 10.473,
+     "t1": 11.2
+    },
+    {
+     "text": "Một ý tưởng, cả một công ty AI.",
+     "t0": 11.418,
+     "t1": 13.673
+    }
+   ]
+  }
+ ]
+}

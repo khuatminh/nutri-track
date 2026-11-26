@@ -1,0 +1,127 @@
+<template>
+  <style>
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); }
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+    #team { position: absolute; inset: 0; overflow: hidden; background: #101411; font-family: "Be Vietnam Pro", sans-serif; color: #f2f4ef; }
+    #tm-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #tm-lines { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #tm-lines path { fill: none; stroke: rgba(242,244,239,.28); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .tm-card { position: absolute; width: 330px; height: 58px; border-radius: 14px; background: #1a201b; border: 1.5px solid rgba(242,244,239,.12);
+      display: flex; align-items: center; gap: 14px; padding: 0 16px 0 12px; overflow: hidden; opacity: 0; }
+    .tm-card span { font-size: 28px; font-weight: 700; white-space: nowrap; letter-spacing: -0.01em; }
+    .tm-av { width: 36px; height: 36px; border-radius: 50%; background: #3a403b; color: #101411; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+    .tm-strip { position: absolute; right: 0; top: 0; bottom: 0; width: 6px; background: #3a403b; }
+    #tm-board { position: absolute; left: 810px; top: 79px; width: 300px; height: 62px; border-radius: 31px; border: 2px solid #c3f85c; color: #c3f85c;
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; opacity: 0; }
+    .tm-head { position: absolute; width: 300px; height: 50px; display: flex; align-items: center; font-size: 30px; font-weight: 700; color: #c3f85c; letter-spacing: .01em; opacity: 0; }
+    #tm-big { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 220px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; opacity: 0; }
+    #tm-big small { display: block; font-size: 52px; letter-spacing: -0.01em; color: #8a938c; margin-top: 18px; }
+    #tm-sub { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-size: 52px; font-weight: 700; color: #c3f85c; opacity: 0; }
+    .tm-cap { position: absolute; left: 0; right: 0; top: 930px; text-align: center; font-size: 38px; font-weight: 700; opacity: 0; }
+    .tm-cap em { font-style: normal; color: #c3f85c; margin: 0 .35em; }
+    #tm-fail { position: absolute; left: 1330px; top: 380px; padding: 6px 18px; border: 3px solid #ff6b5a; color: #ff6b5a; border-radius: 10px; font-size: 30px; font-weight: 700; letter-spacing: .08em; opacity: 0; }
+    #tm-legend { position: absolute; left: 0; right: 0; top: 950px; display: flex; justify-content: center; gap: 28px; }
+    .tm-lg { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; padding: 10px 26px; border-radius: 30px; background: rgba(242,244,239,.06); opacity: 0; }
+    .tm-lg i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+    #tm-note { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; font-size: 28px; color: #8a938c; opacity: 0; }
+  </style>
+  <div id="team" data-composition-id="team" data-width="1920" data-height="1080" data-layout-allow-overflow>
+    <div id="tm-cam">
+      <svg id="tm-lines" viewBox="0 0 1920 1080"><path id="tm-l-top" d="M960 141 V199" pathLength="1"/>
+        <path id="tm-l-sp" d="M960 257 V288 H340 V318" pathLength="1"/>
+        <path id="tm-l-kt" d="M960 257 V288 H750 V318" pathLength="1"/>
+        <path id="tm-l-qa" d="M960 257 V288 H1160 V318" pathLength="1"/>
+        <path id="tm-l-mk" d="M960 257 V288 H1570 V318" pathLength="1"/>
+      </svg>
+      <div id="tm-board">Board · Bạn</div>
+      <div class="tm-head" id="tm-h-sp" style="left:175px;top:318px">Sản phẩm</div>
+      <div class="tm-head" id="tm-h-kt" style="left:585px;top:318px">Kỹ thuật</div>
+      <div class="tm-head" id="tm-h-qa" style="left:995px;top:318px">QA</div>
+      <div class="tm-head" id="tm-h-mk" style="left:1405px;top:318px">Marketing</div>
+      <div class="tm-card tm-codex" id="tm-ceo" style="left:795px;top:199px"><b class="tm-av">CE</b><span>CEO</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-codex tm-in-sp" id="tm-sp1" style="left:175px;top:392px"><b class="tm-av">CP</b><span>CPO</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-codex tm-in-sp" id="tm-sp2" style="left:175px;top:464px"><b class="tm-av">BA</b><span>Business Analyst</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-claude tm-in-sp" id="tm-sp3" style="left:175px;top:536px"><b class="tm-av">UU</b><span>UI/UX Designer</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-codex tm-in-sp" id="tm-sp4" style="left:175px;top:608px"><b class="tm-av">PM</b><span>Project Manager</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-claude tm-in-kt" id="tm-kt1" style="left:585px;top:392px"><b class="tm-av">CT</b><span>CTO</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-claude tm-in-kt" id="tm-kt2" style="left:585px;top:464px"><b class="tm-av">TL</b><span>Tech Lead</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-kt" id="tm-kt3" style="left:585px;top:536px"><b class="tm-av">BD</b><span>Backend Dev 1</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-kt" id="tm-kt4" style="left:585px;top:608px"><b class="tm-av">BD</b><span>Backend Dev 2</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-claude tm-in-kt" id="tm-kt5" style="left:585px;top:680px"><b class="tm-av">FD</b><span>Frontend Dev 1</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-claude tm-in-kt" id="tm-kt6" style="left:585px;top:752px"><b class="tm-av">FD</b><span>Frontend Dev 2</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-kt" id="tm-kt7" style="left:585px;top:824px"><b class="tm-av">DE</b><span>DevOps</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-qa" id="tm-qa1" style="left:995px;top:392px"><b class="tm-av">QL</b><span>QA Lead</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-qa" id="tm-qa2" style="left:995px;top:464px"><b class="tm-av">TE</b><span>Tester</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-qa" id="tm-qa3" style="left:995px;top:536px"><b class="tm-av">AT</b><span>Automation Tester</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-codex tm-in-mk" id="tm-mk1" style="left:1405px;top:392px"><b class="tm-av">CM</b><span>CMO</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-mk" id="tm-mk2" style="left:1405px;top:464px"><b class="tm-av">SG</b><span>SEO & Growth</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-mk" id="tm-mk3" style="left:1405px;top:536px"><b class="tm-av">CW</b><span>Content Writer</span><i class="tm-strip"></i></div>
+      <div class="tm-card tm-opencode tm-in-mk" id="tm-mk4" style="left:1405px;top:608px"><b class="tm-av">SM</b><span>Social Media</span><i class="tm-strip"></i></div>
+      <div id="tm-fail">FAIL</div>
+    </div>
+    <div id="tm-big"><span id="tm-num">0</span><small>agent</small></div>
+    <div id="tm-sub">5 phòng ban</div>
+    <div class="tm-cap" id="tm-cap1">Yêu cầu<em>→</em>Thiết kế<em>→</em>Chia việc</div>
+    <div class="tm-cap" id="tm-cap2">Kiến trúc<em>→</em>Code<em>→</em>Review<em>→</em>Triển khai</div>
+    <div class="tm-cap" id="tm-cap3">Kiểm tra<em>→</em>Pass / Fail<em>→</em>Chặn phát hành</div>
+    <div class="tm-cap" id="tm-cap4">Định vị<em>→</em>Nội dung<em>→</em>Chờ Board duyệt</div>
+    <div id="tm-legend">
+      <div class="tm-lg" id="tm-lg1"><i style="background:#7cc4ff"></i>Codex</div>
+      <div class="tm-lg" id="tm-lg2"><i style="background:#f2a36b"></i>Claude</div>
+      <div class="tm-lg" id="tm-lg3"><i style="background:#c9a7ff"></i>OpenCode</div>
+    </div>
+    <div id="tm-note">cấu hình model hiện tại</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out", M = "power3.inOut";
+      const cam = (fx, fy, s, t, d = 1.1) => tl.to("#tm-cam", { x: 960 - fx * s, y: 540 - fy * s, scale: s, duration: d, ease: M }, t);
+      tl.set("#tm-cam", { x: 960 - 960 * 1.7, y: 540 - 170 * 1.7, scale: 1.7 }, 0);
+      // "Mười chín agent. Năm phòng ban." 0.5–2.8
+      const n = { v: 0 };
+      tl.fromTo("#tm-big", { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .6, ease: E }, 0.45);
+      tl.fromTo(n, { v: 0 }, { v: 19, duration: .8, ease: "power2.out", onUpdate: () => { document.querySelector("#tm-num").textContent = Math.round(n.v); } }, 0.45);
+      tl.fromTo("#tm-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .5, ease: E }, 2.0);
+      tl.to(["#tm-big", "#tm-sub"], { opacity: 0, y: -40, filter: "blur(6px)", duration: .5, ease: "power2.in" }, 2.85);
+      // CEO 3.3
+      tl.fromTo("#tm-board", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: .6, ease: E }, 3.25);
+      tl.to("#tm-l-top", { strokeDashoffset: 0, duration: .5, ease: "power2.out" }, 3.6);
+      tl.fromTo("#tm-ceo", { opacity: 0, y: 24, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: E }, 3.85);
+      ["sp", "kt", "qa", "mk"].forEach((k, i) => tl.to("#tm-l-" + k, { strokeDashoffset: 0, duration: .7, ease: "power2.inOut" }, 4.6 + i * 0.1));
+      tl.fromTo(".tm-head", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, ease: E, stagger: .1 }, 5.0);
+      cam(960, 300, 1.25, 4.5, 1.2);
+      // departments
+      const dept = (k, fx, fy, s, t, cap) => {
+        cam(fx, fy, s, t - 0.35, 1.0);
+        tl.fromTo(".tm-in-" + k, { opacity: 0, x: -30, rotationY: -35 }, { opacity: 1, x: 0, rotationY: 0, duration: .55, ease: E, stagger: .13 }, t);
+        tl.fromTo(cap, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .5, ease: E }, t + 0.2);
+      };
+      dept("sp", 340, 540, 1.45, 6.2, "#tm-cap1");
+      tl.to("#tm-cap1", { opacity: 0, y: -16, duration: .3 }, 8.6);
+      dept("kt", 750, 600, 1.3, 9.0, "#tm-cap2");
+      tl.to("#tm-cap2", { opacity: 0, y: -16, duration: .3 }, 11.6);
+      dept("qa", 1180, 500, 1.45, 12.0, "#tm-cap3");
+      tl.fromTo("#tm-fail", { opacity: 0, scale: 1.8, rotation: -14 }, { opacity: 1, scale: 1, rotation: -8, duration: .35, ease: "power4.out" }, 13.3);
+      tl.to("#tm-cap3", { opacity: 0, y: -16, duration: .3 }, 15.4);
+      tl.to("#tm-fail", { opacity: 0, duration: .3 }, 15.4);
+      dept("mk", 1570, 540, 1.45, 15.8, "#tm-cap4");
+      tl.to("#tm-cap4", { opacity: 0, y: -16, duration: .3 }, 19.3);
+      // pull back, models 19.8–24.6
+      cam(960, 520, 1.0, 19.6, 1.4);
+      const paint = (cls, col, lg, t) => {
+        tl.fromTo(lg, { opacity: 0, y: 20, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: E }, t);
+        tl.to("." + cls + " .tm-strip, ." + cls + " .tm-av", { backgroundColor: col, duration: .4, stagger: .03 }, t);
+        tl.to("." + cls, { borderColor: col, duration: .4 }, t);
+      };
+      paint("tm-codex", "#7cc4ff", "#tm-lg1", 22.6);
+      paint("tm-claude", "#f2a36b", "#tm-lg2", 23.3);
+      paint("tm-opencode", "#c9a7ff", "#tm-lg3", 23.9);
+      tl.fromTo("#tm-note", { opacity: 0 }, { opacity: 1, duration: .5 }, 24.2);
+      // reporting lines light up toward the Board
+      tl.to("#tm-lines path", { stroke: "#c3f85c", duration: .5, stagger: { each: .06, from: "end" } }, 24.8);
+      tl.fromTo("#tm-board", { boxShadow: "0 0 0 0 rgba(195,248,92,0)" }, { boxShadow: "0 0 40px 6px rgba(195,248,92,.55)", duration: .6, ease: "power2.out" }, 25.3);
+      window.__timelines["team"] = tl;
+    })();
+  </script>
+</template>

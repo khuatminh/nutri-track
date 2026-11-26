@@ -1,0 +1,202 @@
+From 6b9404431e6cdd2b551e5613c8f4f6b4581815a6 Mon Sep 17 00:00:00 2001
+From: Frontend Dev 2 <frontend-dev-2@paperclip.local>
+Date: Thu, 5 Nov 2026 01:51:56 +0700
+Subject: [PATCH] =?UTF-8?q?fix(qld-24):=20x=C3=B3a=20c=E1=BA=A3=20b?=
+ =?UTF-8?q?=E1=BB=AFa=20c=C3=B3=20ho=C3=A0n=20t=C3=A1c=20v=C3=A0=20=C4=91?=
+ =?UTF-8?q?=E1=BB=95i=20ng=C3=A0y=20m=E1=BB=A5c=20nh=E1=BA=ADt=20k=C3=BD?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- MealCard: nút "Xóa cả bữa" (confirm + hoàn tác all-or-nothing qua restoreMealAction)
+- Hộp thoại sửa mục nhật ký: thêm ô Ngày, gửi date khi đổi để chuyển sang ngày khác
+- e2e/qld-24-crud.spec.ts phủ US-08.1/US-08.3 trên bản build production
+
+Co-Authored-By: Paperclip <noreply@paperclip.ing>
+---
+ e2e/qld-24-crud.spec.ts            | 48 ++++++++++++++++++++++++++++++
+ src/app/(app)/nhat-ky/page.tsx     |  2 +-
+ src/components/diary/meal-card.tsx | 44 +++++++++++++++++++++++++--
+ 3 files changed, 91 insertions(+), 3 deletions(-)
+ create mode 100644 e2e/qld-24-crud.spec.ts
+
+diff --git a/e2e/qld-24-crud.spec.ts b/e2e/qld-24-crud.spec.ts
+new file mode 100644
+index 0000000..da79e93
+--- /dev/null
++++ b/e2e/qld-24-crud.spec.ts
+@@ -0,0 +1,48 @@
++import { randomUUID } from "node:crypto";
++import { expect, test } from "@playwright/test";
++import { addDays } from "../src/lib/dates";
++import { createCustomFood, registerAndOnboard } from "./support/nutritrack";
++
++// Fixed fixture date so the assertions do not depend on the wall clock; override when replaying.
++const DATE = process.env.E2E_TEST_DATE ?? "2026-11-04";
++const PREVIOUS = addDays(DATE, -1);
++const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++
++test("US-08.1/US-08.3 / QLD-24: xóa cả bữa có hoàn tác và chuyển mục nhật ký sang ngày khác", async ({ page }, testInfo) => {
++  await registerAndOnboard(page, testInfo);
++
++  const name = `Món QLD24 ${randomUUID().slice(0, 8)}`;
++  await page.goto(`/nhat-ky/them?meal=lunch&date=${DATE}`);
++  await createCustomFood(page, { name, kcal: "150", protein: "10", carb: "20", fat: "5" });
++  await page.getByRole("tab", { name: "Món của tôi" }).click();
++  await page.getByRole("button", { name: new RegExp(`^${escapeRe(name)}`) }).click();
++  const addDialog = page.getByRole("dialog");
++  await addDialog.getByLabel("Số lượng").fill("1");
++  await addDialog.getByRole("button", { name: "Thêm vào nhật ký" }).click();
++  await expect(addDialog).not.toBeVisible();
++
++  const lunch = page.locator("#lunch");
++  await page.goto(`/nhat-ky?date=${DATE}`);
++  await expect(lunch.getByRole("button", { name: new RegExp(`^Sửa ${escapeRe(name)}`) })).toHaveCount(1);
++
++  await test.step("US-08.3: xóa cả bữa rồi hoàn tác trả lại đủ món", async () => {
++    page.once("dialog", (d) => void d.accept());
++    await lunch.getByRole("button", { name: "Xóa cả bữa" }).click();
++    await expect(lunch).toContainText("Bữa này chưa có món nào.");
++    await page.getByRole("button", { name: "Hoàn tác" }).click();
++    await expect(lunch.getByRole("button", { name: new RegExp(`^Sửa ${escapeRe(name)}`) })).toHaveCount(1);
++  });
++
++  await test.step("US-08.1: đổi ngày trong hộp thoại sửa sẽ chuyển mục sang ngày khác", async () => {
++    await lunch.getByRole("button", { name: new RegExp(`^Sửa ${escapeRe(name)}`) }).click();
++    const dialog = page.getByRole("dialog");
++    await expect(dialog.getByLabel("Ngày")).toHaveValue(DATE);
++    await dialog.getByLabel("Ngày").fill(PREVIOUS);
++    await dialog.getByRole("button", { name: "Lưu" }).click();
++    await expect(dialog).not.toBeVisible();
++    await expect(lunch).toContainText("Bữa này chưa có món nào.");
++
++    await page.goto(`/nhat-ky?date=${PREVIOUS}`);
++    await expect(page.locator("#lunch").getByRole("button", { name: new RegExp(`^Sửa ${escapeRe(name)}`) })).toHaveCount(1);
++  });
++});
+diff --git a/src/app/(app)/nhat-ky/page.tsx b/src/app/(app)/nhat-ky/page.tsx
+index 384e5ea..21f91f5 100644
+--- a/src/app/(app)/nhat-ky/page.tsx
++++ b/src/app/(app)/nhat-ky/page.tsx
+@@ -44,7 +44,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
+       </Card>
+       <div className="grid gap-4 lg:grid-cols-2">
+         {MEAL_ORDER.map((m) => (
+-          <MealCard key={m} meal={m} date={date} items={logs.filter((l) => l.meal === m)} yesterdayCount={yBy.get(m) ?? 0} servingsByFood={servingsByFood} />
++          <MealCard key={m} meal={m} date={date} today={today} items={logs.filter((l) => l.meal === m)} yesterdayCount={yBy.get(m) ?? 0} servingsByFood={servingsByFood} />
+         ))}
+       </div>
+     </div>
+diff --git a/src/components/diary/meal-card.tsx b/src/components/diary/meal-card.tsx
+index bf32ae4..0f4fd62 100644
+--- a/src/components/diary/meal-card.tsx
++++ b/src/components/diary/meal-card.tsx
+@@ -3,7 +3,7 @@ import { Copy, Plus, Trash2 } from "lucide-react";
+ import Link from "next/link";
+ import { useRouter } from "next/navigation";
+ import { useRef, useState, useTransition } from "react";
+-import { copyMealAction, deleteLogAction, restoreLogAction, undoLogsAction, updateLogAction } from "@/app/(app)/actions";
++import { copyMealAction, deleteLogAction, deleteMealAction, restoreLogAction, restoreMealAction, undoLogsAction, updateLogAction } from "@/app/(app)/actions";
+ import { Button } from "@/components/ui/button";
+ import { Sheet } from "@/components/ui/dialog";
+ import { Input, Select } from "@/components/ui/field";
+@@ -30,12 +30,14 @@ function servingKeyOf(log: LogDto, servings: ServingDto[]): string {
+ export function MealCard({
+   meal,
+   date,
++  today,
+   items,
+   yesterdayCount,
+   servingsByFood,
+ }: {
+   meal: Meal;
+   date: string;
++  today: string;
+   items: LogDto[];
+   yesterdayCount: number;
+   servingsByFood: Record<string, ServingDto[]>;
+@@ -46,6 +48,7 @@ export function MealCard({
+   const [edit, setEdit] = useState<LogDto | null>(null);
+   const [qty, setQty] = useState("");
+   const [editMeal, setEditMeal] = useState<Meal>(meal);
++  const [editDate, setEditDate] = useState(date);
+   const [servingKey, setServingKey] = useState(GRAMS_KEY);
+   const [originalServingKey, setOriginalServingKey] = useState(GRAMS_KEY);
+   const [err, setErr] = useState("");
+@@ -64,6 +67,7 @@ export function MealCard({
+     setEdit(l);
+     setQty(String(l.quantity).replace(".", ","));
+     setEditMeal(l.meal);
++    setEditDate(l.date);
+     setErr("");
+     setSaveError("");
+     const key = servingKeyOf(l, l.foodId ? (servingsByFood[l.foodId] ?? []) : []);
+@@ -93,6 +97,35 @@ export function MealCard({
+     });
+   };
+ 
++  /** US-08.3: delete the whole meal at once, with an all-or-nothing undo. */
++  const removeMeal = () => {
++    if (visible.length === 0) return;
++    if (!window.confirm(`Xóa cả bữa ${MEAL_LABEL[meal].toLowerCase()} (${visible.length} món)?`)) return;
++    setActionError("");
++    retryRef.current = null;
++    const ids = visible.map((l) => l.id);
++    setRemovedIds(ids);
++    start(async () => {
++      try {
++        const r = await deleteMealAction({ date, meal });
++        if (!r.ok) {
++          setRemovedIds([]);
++          setActionError(r.error);
++          return;
++        }
++        toast.show(`Đã xóa ${r.removed.length} món trong ${MEAL_LABEL[meal].toLowerCase()}`, {
++          actionLabel: "Hoàn tác",
++          onAction: () => void restoreMealAction(r.removed).then(() => router.refresh()),
++        });
++        router.refresh();
++      } catch (e) {
++        setRemovedIds([]);
++        setActionError(friendlyError(e));
++        retryRef.current = removeMeal;
++      }
++    });
++  };
++
+   const copy = () => {
+     setActionError("");
+     retryRef.current = null;
+@@ -118,7 +151,8 @@ export function MealCard({
+     setSaveError("");
+     start(async () => {
+       try {
+-        const input: { quantity?: number; meal?: Meal; servingId?: string | null } = { meal: editMeal };
++        const input: { quantity?: number; meal?: Meal; date?: string; servingId?: string | null } = { meal: editMeal };
++        if (editDate && editDate !== edit.date) input.date = editDate;
+         if (!isQuick) {
+           input.quantity = q;
+           // Only send the unit when it changed: an unchanged unit keeps the stored snapshot.
+@@ -166,6 +200,11 @@ export function MealCard({
+         <Button size="sm" variant="ghost" onClick={copy} disabled={pending || yesterdayCount === 0} title={yesterdayCount === 0 ? "Hôm qua chưa có bữa này" : undefined}>
+           <Copy className="size-4" aria-hidden /> {yesterdayCount === 0 ? "Hôm qua chưa có bữa này" : "Sao chép từ hôm qua"}
+         </Button>
++        {visible.length > 0 && (
++          <Button size="sm" variant="ghost" className="text-danger" onClick={removeMeal} disabled={pending}>
++            <Trash2 className="size-4" aria-hidden /> Xóa cả bữa
++          </Button>
++        )}
+       </div>
+       <Sheet open={!!edit} onOpenChange={(o) => !o && setEdit(null)} title={edit?.name ?? ""} description={isQuick ? "Đổi bữa cho mục ghi nhanh." : "Đổi số lượng, đơn vị và bữa — dinh dưỡng được tính lại."}>
+         {edit && (
+@@ -186,6 +225,7 @@ export function MealCard({
+               </div>
+             )}
+             <Select label="Bữa" value={editMeal} onChange={(e) => setEditMeal(e.target.value as Meal)} options={MEAL_ORDER.map((m) => ({ value: m, label: MEAL_LABEL[m] }))} />
++            <Input label="Ngày" type="date" value={editDate} max={today} onChange={(e) => { setEditDate(e.target.value); setErr(""); setSaveError(""); retryRef.current = null; }} hint="Đổi ngày để chuyển mục này sang nhật ký ngày khác." />
+             {saveError && <RetryNotice message={saveError} onRetry={save} busy={pending} />}
+             <Button type="submit" loading={pending}>Lưu</Button>
+           </form>
+-- 
+2.51.1
+

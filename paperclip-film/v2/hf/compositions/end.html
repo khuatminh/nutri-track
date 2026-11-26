@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); }
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+    #end { position: absolute; inset: 0; overflow: hidden; background: #101411; font-family: "Be Vietnam Pro", sans-serif; color: #f2f4ef; }
+    .en-stat { position: absolute; top: 300px; width: 640px; text-align: center; opacity: 0; }
+    .en-stat b { display: block; font-size: 240px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+    .en-stat small { display: block; font-size: 44px; color: #8a938c; margin-top: 12px; }
+    #en-s1 { left: 320px; }
+    #en-s2 { left: 960px; }
+    #en-s2 b { color: #c3f85c; }
+    #en-row { position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; gap: 22px; }
+    .en-pill { font-size: 36px; font-weight: 700; padding: 14px 32px; border-radius: 40px; border: 2px solid rgba(242,244,239,.2); background: rgba(242,244,239,.05); opacity: 0; }
+    #en-ship { position: absolute; left: 360px; top: 470px; width: 1200px; opacity: 0; }
+    #en-ship .lbl { display: flex; justify-content: space-between; font-size: 52px; font-weight: 700; }
+    #en-ship .lbl span:last-child { color: #8a938c; }
+    #en-track { margin-top: 30px; height: 12px; border-radius: 6px; background: rgba(242,244,239,.12); overflow: hidden; }
+    #en-fill { height: 100%; width: 100%; background: #c3f85c; border-radius: 6px; transform-origin: 0 50%; transform: scaleX(0); }
+    #en-ship .st { margin-top: 26px; font-size: 32px; color: #c3f85c; text-align: center; }
+    #en-lock { position: absolute; left: 0; right: 0; top: 380px; opacity: 0; display: flex; justify-content: center; align-items: center; gap: 36px; }
+    #en-mark { width: 170px; height: 170px; }
+    #en-mark path { fill: none; stroke: #c3f85c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #en-word { font-size: 150px; font-weight: 700; letter-spacing: -0.045em; clip-path: inset(0 100% 0 0); }
+    .en-tag { position: absolute; left: 0; right: 0; text-align: center; font-size: 58px; font-weight: 700; letter-spacing: -0.015em; opacity: 0; }
+    #en-t1 { top: 640px; color: #8a938c; }
+    #en-t2 { top: 720px; }
+  </style>
+  <div id="end" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="en-stat" id="en-s1"><b id="en-n1">0</b><small>task</small></div>
+    <div class="en-stat" id="en-s2"><b id="en-n2">0</b><small>đã hoàn thành</small></div>
+    <div id="en-row">
+      <div class="en-pill" id="en-p1">PRD</div><div class="en-pill" id="en-p2">Thiết kế</div><div class="en-pill" id="en-p3">Code</div>
+      <div class="en-pill" id="en-p4">Kiểm thử</div><div class="en-pill" id="en-p5">Nội dung</div><div class="en-pill" id="en-p6">SEO</div>
+    </div>
+    <div id="en-ship">
+      <div class="lbl"><span>NutriTrack</span><span>server</span></div>
+      <div id="en-track"><div id="en-fill"></div></div>
+      <div class="st">đang triển khai</div>
+    </div>
+    <div id="en-lock">
+      <svg id="en-mark" viewBox="0 0 24 24"><path pathLength="1" d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg>
+      <div id="en-word">Paperclip</div>
+    </div>
+    <div class="en-tag" id="en-t1" data-var-text="tag1">Một ý tưởng.</div>
+    <div class="en-tag" id="en-t2" data-var-text="tag2">Cả một công ty AI.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out", M = "power3.inOut";
+      const count = (sel, to, t) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: .9, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v); } }, t); };
+      // "Năm mươi lăm task. Bốn mươi đã hoàn thành." 0.5–2.9
+      tl.fromTo("#en-s1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: E }, 0.45); count("#en-n1", 55, 0.45);
+      tl.fromTo("#en-s2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: E }, 1.75); count("#en-n2", 40, 1.75);
+      // "Từ PRD, thiết kế, code, kiểm thử đến nội dung và SEO." 3.35–7.9
+      tl.to(["#en-s1", "#en-s2"], { y: -110, scale: .8, duration: .8, ease: M }, 3.2);
+      [3.35, 4.3, 4.9, 5.5, 6.5, 7.35].forEach((t, i) => tl.fromTo("#en-p" + (i + 1), { opacity: 0, y: 26, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: E }, t));
+      tl.to(["#en-s1", "#en-s2", "#en-row"], { opacity: 0, y: "-=40", filter: "blur(8px)", duration: .45, ease: "power2.in" }, 7.95);
+      // "NutriTrack đang trên đường lên server." 8.2–9.9 — progress stops short: not shipped yet
+      tl.fromTo("#en-ship", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .5, ease: E }, 8.2);
+      tl.fromTo("#en-fill", { scaleX: 0 }, { scaleX: .78, duration: 1.3, ease: "power2.out" }, 8.4);
+      tl.to("#en-fill", { opacity: .55, duration: .3, yoyo: true, repeat: 1 }, 9.7);
+      tl.to("#en-ship", { opacity: 0, scale: .96, duration: .35, ease: "power2.in" }, 10.05);
+      // "Paperclip." 10.4 — the mark draws itself, the wordmark wipes in
+      tl.set("#en-lock", { opacity: 1 }, 10.3);
+      tl.to("#en-mark path", { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 10.3);
+      tl.fromTo("#en-mark", { rotation: -25, scale: .8 }, { rotation: 0, scale: 1, duration: 1.0, ease: E }, 10.3);
+      tl.to("#en-word", { clipPath: "inset(0 0% 0 0)", duration: .7, ease: "power3.out" }, 10.75);
+      tl.to("#en-lock", { y: -70, duration: .8, ease: M }, 11.2);
+      // "Một ý tưởng, cả một công ty AI." 11.4 / 12.2
+      tl.fromTo("#en-t1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, ease: E }, 11.4);
+      tl.fromTo("#en-t2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, ease: E }, 12.2);
+      tl.to("#en-mark path", { stroke: "#f2f4ef", duration: .6 }, 13.4);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

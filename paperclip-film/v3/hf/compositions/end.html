@@ -1,0 +1,102 @@
+<template>
+  <style>
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("assets/fonts/BeVietnamPro-Regular.ttf"); }
+    @font-face { font-family: "Be Vietnam Pro"; font-weight: 700; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+    #end { position: absolute; inset: 0; overflow: hidden; background: #101411; font-family: "Be Vietnam Pro", sans-serif; color: #f2f4ef; }
+    .en-stat { position: absolute; top: 300px; width: 520px; text-align: center; opacity: 0; }
+    .en-stat b { display: block; font-size: 240px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+    .en-stat small { display: block; font-size: 44px; color: #8a938c; margin-top: 12px; }
+    #en-s1 { left: 180px; }
+    #en-s2 { left: 700px; }
+    #en-s3 { left: 1220px; }
+    #en-s2 b { color: #c3f85c; }
+    #en-snap { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-size: 32px; color: #8a938c; opacity: 0; }
+    .en-card { position: absolute; width: 480px; height: 270px; border-radius: 14px; overflow: hidden; background: #1a201b; box-shadow: 0 24px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(242,244,239,.12); opacity: 0; }
+    .en-card img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .en-card b { position: absolute; left: 14px; bottom: 14px; padding: 6px 16px; border-radius: 10px; background: #c3f85c; color: #101411; font-size: 26px; font-weight: 700; }
+    #en-st { position: absolute; left: 0; right: 0; top: 640px; display: flex; justify-content: center; gap: 20px; }
+    .en-chip { padding: 12px 26px; border-radius: 30px; font-size: 30px; font-weight: 700; background: rgba(242,244,239,.06); border: 1.5px solid rgba(242,244,239,.16); opacity: 0; }
+    .en-chip span { margin-left: 12px; font-weight: 400; }
+    .en-rev span { color: #7cc4ff; } .en-blk span { color: #ff6b5a; }
+    #en-stnote { position: absolute; left: 0; right: 0; top: 730px; text-align: center; font-size: 28px; color: #8a938c; opacity: 0; }
+    #en-credit { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 28px; color: #8a938c; opacity: 0; }
+    #en-ship { position: absolute; left: 360px; top: 400px; width: 1200px; opacity: 0; }
+    #en-ship .lbl { display: flex; justify-content: space-between; font-size: 52px; font-weight: 700; }
+    #en-ship .lbl span:last-child { color: #8a938c; }
+    #en-track { margin-top: 30px; height: 12px; border-radius: 6px; background: rgba(242,244,239,.12); overflow: hidden; }
+    #en-fill { height: 100%; width: 100%; background: #c3f85c; border-radius: 6px; transform-origin: 0 50%; transform: scaleX(0); }
+    #en-ship .st { margin-top: 26px; font-size: 32px; color: #c3f85c; text-align: center; }
+    #en-lock { position: absolute; left: 0; right: 0; top: 380px; opacity: 0; display: flex; justify-content: center; align-items: center; gap: 36px; }
+    #en-mark { width: 170px; height: 170px; }
+    #en-mark path { fill: none; stroke: #c3f85c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    #en-word { font-size: 150px; font-weight: 700; letter-spacing: -0.045em; clip-path: inset(0 100% 0 0); }
+    .en-tag { position: absolute; left: 0; right: 0; text-align: center; font-size: 58px; font-weight: 700; letter-spacing: -0.015em; opacity: 0; }
+    #en-t1 { top: 640px; color: #8a938c; }
+    #en-t2 { top: 720px; }
+  </style>
+  <div id="end" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="en-stat" id="en-s1"><b id="en-n1">0</b><small>task</small></div>
+    <div class="en-stat" id="en-s2"><b id="en-n2">0</b><small>hoàn thành</small></div>
+    <div class="en-stat" id="en-s3"><b id="en-n3">0</b><small>agent</small></div>
+    <div id="en-snap">Snapshot 05/11/2026 · 15:02</div>
+    <div class="en-card" id="en-c0" style="left:210px;top:300px"><img src="assets/screens/qld-10.png" alt="PRD" /><b>PRD</b></div>
+    <div class="en-card" id="en-c1" style="left:720px;top:300px"><img src="assets/screens/mockup.png" alt="Thiết kế" /><b>Thiết kế</b></div>
+    <div class="en-card" id="en-c2" style="left:1230px;top:300px"><img src="assets/screens/qld-39.png" alt="Code · bản dùng thử" /><b>Code · bản dùng thử</b></div>
+    <div class="en-card" id="en-c3" style="left:210px;top:600px"><img src="assets/screens/qld-52.png" alt="Kiểm thử" /><b>Kiểm thử</b></div>
+    <div class="en-card" id="en-c4" style="left:720px;top:600px"><img src="assets/screens/qld-5.png" alt="Nội dung" /><b>Nội dung</b></div>
+    <div class="en-card" id="en-c5" style="left:1230px;top:600px"><img src="assets/screens/qld-50.png" alt="SEO" /><b>SEO</b></div>
+    <div id="en-ship">
+      <div class="lbl"><span>NutriTrack</span><span>server</span></div>
+      <div id="en-track"><div id="en-fill"></div></div>
+      <div class="st">chưa hoàn tất</div>
+    </div>
+    <div id="en-st">
+      <div class="en-chip en-rev" id="en-q1">QLD-53<span>in_review</span></div>
+      <div class="en-chip en-blk" id="en-q2">QLD-54<span>blocked</span></div>
+      <div class="en-chip en-blk" id="en-q3">QLD-55<span>blocked</span></div>
+    </div>
+    <div id="en-stnote">Snapshot 05/11/2026 · 15:02</div>
+    <div id="en-lock">
+      <svg id="en-mark" viewBox="0 0 24 24"><path pathLength="1" d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg>
+      <div id="en-word">Paperclip</div>
+    </div>
+    <div class="en-tag" id="en-t1" data-var-text="tag1">Một ý tưởng.</div>
+    <div class="en-tag" id="en-t2" data-var-text="tag2">Cả một công ty AI.</div>
+    <div id="en-credit">Giọng đọc và nhạc nền tạo bằng ElevenLabs</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const E = "expo.out", M = "power3.inOut";
+      const count = (sel, to, t) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: .9, ease: "power2.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v); } }, t); };
+      // "Năm mươi chín task. Bốn mươi hoàn thành." 0.5–3.0
+      tl.fromTo("#en-s1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: E }, 0.4); count("#en-n1", 59, 0.4);
+      tl.fromTo("#en-s2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: E }, 1.8); count("#en-n2", 40, 1.8);
+      tl.fromTo("#en-s3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .6, ease: E }, 2.35); count("#en-n3", 21, 2.35);
+      tl.fromTo("#en-snap", { opacity: 0 }, { opacity: 1, duration: .4 }, 2.6);
+      // "Từ PRD, thiết kế, code, kiểm thử đến nội dung, SEO." 3.41–8.1: real artefacts, one per word
+      tl.to("#en-snap", { y: -628, duration: .8, ease: M }, 3.2);
+      tl.to(["#en-s1", "#en-s2", "#en-s3"], { y: -270, scale: .55, duration: .8, ease: M }, 3.2);
+      [3.85, 4.86, 5.74, 6.14, 6.97, 7.7].forEach((t, i) => tl.fromTo("#en-c" + i, { opacity: 0, y: 30, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: E }, t));
+      tl.to(["#en-s1", "#en-s2", "#en-s3", "#en-snap", ".en-card"], { opacity: 0, filter: "blur(8px)", duration: .4, ease: "power2.in" }, 8.3);
+      // "NutriTrack đang trên đường lên server." 8.79–10.7: the bar stops short, real statuses underneath
+      tl.fromTo("#en-ship", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .45, ease: E }, 8.6);
+      tl.fromTo("#en-fill", { scaleX: 0 }, { scaleX: .78, duration: 1.2, ease: "power2.out" }, 8.75);
+      tl.fromTo(".en-chip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .35, ease: E, stagger: .1 }, 8.95);
+      tl.fromTo("#en-stnote", { opacity: 0 }, { opacity: 1, duration: .3 }, 8.95);
+      tl.to(["#en-ship", ".en-chip", "#en-stnote"], { opacity: 0, scale: .97, duration: .3, ease: "power2.in" }, 10.55);
+      // "Paperclip." 10.97: the mark draws itself, the wordmark wipes in
+      tl.set("#en-lock", { opacity: 1 }, 10.75);
+      tl.to("#en-mark path", { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 10.75);
+      tl.fromTo("#en-mark", { rotation: -25, scale: .8 }, { rotation: 0, scale: 1, duration: 1.0, ease: E }, 10.75);
+      tl.to("#en-word", { clipPath: "inset(0 0% 0 0)", duration: .7, ease: "power3.out" }, 11.05);
+      tl.to("#en-lock", { y: -70, duration: .8, ease: M }, 11.6);
+      // "Một ý tưởng, cả một công ty AI." 11.92 / 12.75
+      tl.fromTo("#en-t1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, ease: E }, 11.9);
+      tl.fromTo("#en-t2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .5, ease: E }, 12.72);
+      tl.fromTo("#en-credit", { opacity: 0 }, { opacity: 1, duration: .6 }, 14.6);
+      tl.to("#en-mark path", { stroke: "#f2f4ef", duration: .6 }, 15.5);
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

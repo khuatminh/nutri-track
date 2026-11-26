@@ -1,0 +1,50 @@
+const manifest = {
+  id: "qlda.plane-sync",
+  apiVersion: 1,
+  version: "0.2.0",
+  displayName: "Plane & Jira Sync",
+  description: "Đồng bộ hai chiều task (tiêu đề, mô tả, trạng thái, độ ưu tiên, bình luận) giữa một project Paperclip và project Plane, Jira.",
+  author: "QLDA Agent Co.",
+  categories: ["connector"],
+  capabilities: [
+    "issues.read",
+    "agents.read",
+    "issues.create",
+    "issues.update",
+    "issue.comments.read",
+    "issue.comments.create",
+    "plugin.state.read",
+    "plugin.state.write",
+    "events.subscribe",
+    "jobs.schedule",
+    "http.outbound",
+    "secrets.read-ref",
+  ],
+  entrypoints: { worker: "dist/worker.js" },
+  instanceConfigSchema: {
+    type: "object",
+    properties: {
+      companyId: { type: "string", title: "Paperclip company ID" },
+      paperclipProjectId: { type: "string", title: "Paperclip project ID" },
+      planeBaseUrl: { type: "string", title: "Plane API base URL", default: "https://api.plane.so" },
+      planeWorkspaceSlug: { type: "string", title: "Plane workspace slug" },
+      planeProjectId: { type: "string", title: "Plane project ID" },
+      planeApiKey: { type: "object", title: "Plane API key (secret ref)" },
+      jiraBaseUrl: { type: "string", title: "Jira site URL" },
+      jiraEmail: { type: "string", title: "Jira account email" },
+      jiraProjectKey: { type: "string", title: "Jira project key" },
+      jiraApiToken: { type: "object", title: "Jira API token (secret ref)" },
+    },
+    required: ["companyId", "paperclipProjectId"],
+  },
+  jobs: [
+    {
+      jobKey: "sync",
+      displayName: "Đồng bộ Paperclip ↔ Plane ↔ Jira",
+      description: "Quét cả hai phía mỗi phút; Plane/Jira không gọi webhook về được máy local.",
+      schedule: "* * * * *",
+    },
+  ],
+};
+
+export default manifest;

@@ -5,6 +5,12 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseClaudeLog, parseCodexLog, parseOpencodeRows, summarizeTokens } from "./usage.js";
 
+// Host khởi động worker gần như không có env; claude CLI và Keychain cần HOME/USER để tìm phiên đăng nhập.
+const me = os.userInfo();
+process.env.HOME ||= me.homedir;
+process.env.USER ||= me.username;
+process.env.LOGNAME ||= me.username;
+
 // Dùng lại bộ đọc quota có sẵn của Paperclip (đọc login CLI trên máy, giống Orca) thay vì tự viết lại.
 const ADAPTERS = path.join(os.homedir(), ".paperclip/cli/current/node_modules/@paperclipai");
 // shortcut: chỉ quét log CLI của tài khoản máy này; agent Paperclip chạy bằng CLAUDE_CONFIG_DIR riêng không nằm ở đây.
